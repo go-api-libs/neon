@@ -26322,3 +26322,552 @@ func TestClient_Params(t *testing.T) {
 		}
 	})
 }
+
+func TestClient_Interactions(t *testing.T) {
+	ctx := t.Context()
+	t.Setenv("NEON_API_KEY", "**************************************************")
+
+	last := &apitest.LastBody{Next: apitest.Replay(t, "../../api/interactions.json")}
+
+	c, err := NewClient(WithHTTPClient(&http.Client{Transport: last}))
+	if err != nil {
+		t.Fatal(err)
+	}
+
+	if out, err := c.GetCurrentUserInfo(ctx); err != nil {
+		t.Fatalf("GetCurrentUserInfo: %v", err)
+	} else {
+		apitest.DecodedAsSent(t, "GetCurrentUserInfo", out, last.Body, jsonOpts)
+
+		if out != nil && out.unknownEnum() {
+			t.Errorf("GetCurrentUserInfo: holds a value of an enum the specification does not list")
+		}
+	}
+
+	if out, err := c.GetCurrentUserOrganizations(ctx); err != nil {
+		t.Fatalf("GetCurrentUserOrganizations: %v", err)
+	} else {
+		apitest.DecodedAsSent(t, "GetCurrentUserOrganizations", out, last.Body, jsonOpts)
+	}
+
+	if out, err := c.GetActiveRegions(ctx, &GetActiveRegionsParams{
+		OrgID: "***********************",
+	}); err != nil {
+		t.Fatalf("GetActiveRegions: %v", err)
+	} else {
+		apitest.DecodedAsSent(t, "GetActiveRegions", out, last.Body, jsonOpts)
+	}
+
+	if out, err := c.ListAPIKeys(ctx); err != nil {
+		t.Fatalf("ListAPIKeys: %v", err)
+	} else {
+		apitest.DecodedAsSent(t, "ListAPIKeys", out, last.Body, jsonOpts)
+	}
+
+	if out, err := c.ListProjects(ctx, &ListProjectsParams{
+		Search: "go-api-libs-record",
+		OrgID:  "***********************",
+	}); err != nil {
+		t.Fatalf("ListProjects: %v", err)
+	} else {
+		apitest.DecodedAsSent(t, "ListProjects", out, last.Body, jsonOpts)
+
+		if out != nil && out.unknownEnum() {
+			t.Errorf("ListProjects: holds a value of an enum the specification does not list")
+		}
+	}
+
+	if _, err := c.GetProject(ctx, "no-such-project-0000"); err == nil {
+		t.Fatal("GetProject: expected error")
+	}
+
+	if out, err := c.CreateProject(ctx, ProjectCreateRequest{
+		Project: ProjectCreateRequestProject{
+			Name: "go-api-libs-record",
+			Branch: new(ProjectCreateRequestProjectBranch{
+				Name:         "main",
+				RoleName:     "owner",
+				DatabaseName: "app",
+			}),
+			OrgID: "***********************",
+		},
+	}); err != nil {
+		t.Fatalf("CreateProject: %v", err)
+	} else {
+		apitest.DecodedAsSent(t, "CreateProject", out, last.Body, jsonOpts)
+
+		if out != nil && out.unknownEnum() {
+			t.Errorf("CreateProject: holds a value of an enum the specification does not list")
+		}
+	}
+
+	if out, err := c.ListProjectOperations(ctx, "small-boat-45369192", &ListProjectOperationsParams{}); err != nil {
+		t.Fatalf("ListProjectOperations: %v", err)
+	} else {
+		apitest.DecodedAsSent(t, "ListProjectOperations", out, last.Body, jsonOpts)
+
+		if out != nil && out.unknownEnum() {
+			t.Errorf("ListProjectOperations: holds a value of an enum the specification does not list")
+		}
+	}
+
+	if out, err := c.ListProjectOperations(ctx, "small-boat-45369192", &ListProjectOperationsParams{}); err != nil {
+		t.Fatalf("ListProjectOperations: %v", err)
+	} else {
+		apitest.DecodedAsSent(t, "ListProjectOperations", out, last.Body, jsonOpts)
+
+		if out != nil && out.unknownEnum() {
+			t.Errorf("ListProjectOperations: holds a value of an enum the specification does not list")
+		}
+	}
+
+	if out, err := c.ListProjectOperations(ctx, "small-boat-45369192", &ListProjectOperationsParams{}); err != nil {
+		t.Fatalf("ListProjectOperations: %v", err)
+	} else {
+		apitest.DecodedAsSent(t, "ListProjectOperations", out, last.Body, jsonOpts)
+
+		if out != nil && out.unknownEnum() {
+			t.Errorf("ListProjectOperations: holds a value of an enum the specification does not list")
+		}
+	}
+
+	if out, err := c.GetProject(ctx, "small-boat-45369192"); err != nil {
+		t.Fatalf("GetProject: %v", err)
+	} else {
+		apitest.DecodedAsSent(t, "GetProject", out, last.Body, jsonOpts)
+
+		if out != nil && out.unknownEnum() {
+			t.Errorf("GetProject: holds a value of an enum the specification does not list")
+		}
+	}
+
+	if out, err := c.UpdateProject(ctx, "small-boat-45369192", ProjectUpdateRequest{
+		Project: ProjectUpdateRequestProject{
+			Name: "go-api-libs-record-renamed",
+		},
+	}); err != nil {
+		t.Fatalf("UpdateProject: %v", err)
+	} else {
+		apitest.DecodedAsSent(t, "UpdateProject", out, last.Body, jsonOpts)
+
+		if out != nil && out.unknownEnum() {
+			t.Errorf("UpdateProject: holds a value of an enum the specification does not list")
+		}
+	}
+
+	if out, err := c.CountProjectBranches(ctx, "small-boat-45369192", &CountProjectBranchesParams{}); err != nil {
+		t.Fatalf("CountProjectBranches: %v", err)
+	} else {
+		apitest.DecodedAsSent(t, "CountProjectBranches", out, last.Body, jsonOpts)
+	}
+
+	if out, err := c.CreateProjectBranch(ctx, "small-boat-45369192", new(apitest.MustDecode[CreateProjectBranch](t, "{\"branch\":{\"name\":\"dev\",\"parent_id\":\"br-dry-truth-bfxsiykx\"},\"endpoints\":[{\"type\":\"read_write\"}]}", jsonOpts))); err != nil {
+		t.Fatalf("CreateProjectBranch: %v", err)
+	} else {
+		apitest.DecodedAsSent(t, "CreateProjectBranch", out, last.Body, jsonOpts)
+
+		if out != nil && out.unknownEnum() {
+			t.Errorf("CreateProjectBranch: holds a value of an enum the specification does not list")
+		}
+	}
+
+	if out, err := c.ListProjectOperations(ctx, "small-boat-45369192", &ListProjectOperationsParams{}); err != nil {
+		t.Fatalf("ListProjectOperations: %v", err)
+	} else {
+		apitest.DecodedAsSent(t, "ListProjectOperations", out, last.Body, jsonOpts)
+
+		if out != nil && out.unknownEnum() {
+			t.Errorf("ListProjectOperations: holds a value of an enum the specification does not list")
+		}
+	}
+
+	if out, err := c.ListProjectOperations(ctx, "small-boat-45369192", &ListProjectOperationsParams{}); err != nil {
+		t.Fatalf("ListProjectOperations: %v", err)
+	} else {
+		apitest.DecodedAsSent(t, "ListProjectOperations", out, last.Body, jsonOpts)
+
+		if out != nil && out.unknownEnum() {
+			t.Errorf("ListProjectOperations: holds a value of an enum the specification does not list")
+		}
+	}
+
+	if out, err := c.ListProjectBranches(ctx, "small-boat-45369192", &ListProjectBranchesParams{}); err != nil {
+		t.Fatalf("ListProjectBranches: %v", err)
+	} else {
+		apitest.DecodedAsSent(t, "ListProjectBranches", out, last.Body, jsonOpts)
+
+		if out != nil && out.unknownEnum() {
+			t.Errorf("ListProjectBranches: holds a value of an enum the specification does not list")
+		}
+	}
+
+	if out, err := c.GetProjectBranch(ctx, "small-boat-45369192", "br-bold-cake-bfuqi3tm"); err != nil {
+		t.Fatalf("GetProjectBranch: %v", err)
+	} else {
+		apitest.DecodedAsSent(t, "GetProjectBranch", out, last.Body, jsonOpts)
+
+		if out != nil && out.unknownEnum() {
+			t.Errorf("GetProjectBranch: holds a value of an enum the specification does not list")
+		}
+	}
+
+	if out, err := c.UpdateProjectBranch(ctx, "small-boat-45369192", "br-bold-cake-bfuqi3tm", BranchUpdateRequest{
+		Branch: BranchUpdateRequestBranch{
+			Name: "dev-renamed",
+		},
+	}); err != nil {
+		t.Fatalf("UpdateProjectBranch: %v", err)
+	} else {
+		apitest.DecodedAsSent(t, "UpdateProjectBranch", out, last.Body, jsonOpts)
+
+		if out != nil && out.unknownEnum() {
+			t.Errorf("UpdateProjectBranch: holds a value of an enum the specification does not list")
+		}
+	}
+
+	if out, err := c.ListProjectOperations(ctx, "small-boat-45369192", &ListProjectOperationsParams{}); err != nil {
+		t.Fatalf("ListProjectOperations: %v", err)
+	} else {
+		apitest.DecodedAsSent(t, "ListProjectOperations", out, last.Body, jsonOpts)
+
+		if out != nil && out.unknownEnum() {
+			t.Errorf("ListProjectOperations: holds a value of an enum the specification does not list")
+		}
+	}
+
+	if out, err := c.CreateProjectBranchRole(ctx, "small-boat-45369192", "br-bold-cake-bfuqi3tm", RoleCreateRequest{
+		Role: RoleCreateRequestRole{
+			Name: "reader",
+		},
+	}); err != nil {
+		t.Fatalf("CreateProjectBranchRole: %v", err)
+	} else {
+		apitest.DecodedAsSent(t, "CreateProjectBranchRole", out, last.Body, jsonOpts)
+
+		if out != nil && out.unknownEnum() {
+			t.Errorf("CreateProjectBranchRole: holds a value of an enum the specification does not list")
+		}
+	}
+
+	if out, err := c.ListProjectOperations(ctx, "small-boat-45369192", &ListProjectOperationsParams{}); err != nil {
+		t.Fatalf("ListProjectOperations: %v", err)
+	} else {
+		apitest.DecodedAsSent(t, "ListProjectOperations", out, last.Body, jsonOpts)
+
+		if out != nil && out.unknownEnum() {
+			t.Errorf("ListProjectOperations: holds a value of an enum the specification does not list")
+		}
+	}
+
+	if out, err := c.ListProjectBranchRoles(ctx, "small-boat-45369192", "br-bold-cake-bfuqi3tm"); err != nil {
+		t.Fatalf("ListProjectBranchRoles: %v", err)
+	} else {
+		apitest.DecodedAsSent(t, "ListProjectBranchRoles", out, last.Body, jsonOpts)
+	}
+
+	if out, err := c.GetProjectBranchRole(ctx, "small-boat-45369192", "br-bold-cake-bfuqi3tm", "reader"); err != nil {
+		t.Fatalf("GetProjectBranchRole: %v", err)
+	} else {
+		apitest.DecodedAsSent(t, "GetProjectBranchRole", out, last.Body, jsonOpts)
+	}
+
+	if out, err := c.ResetProjectBranchRolePassword(ctx, "small-boat-45369192", "br-bold-cake-bfuqi3tm", "reader"); err != nil {
+		t.Fatalf("ResetProjectBranchRolePassword: %v", err)
+	} else {
+		apitest.DecodedAsSent(t, "ResetProjectBranchRolePassword", out, last.Body, jsonOpts)
+
+		if out != nil && out.unknownEnum() {
+			t.Errorf("ResetProjectBranchRolePassword: holds a value of an enum the specification does not list")
+		}
+	}
+
+	if out, err := c.ListProjectOperations(ctx, "small-boat-45369192", &ListProjectOperationsParams{}); err != nil {
+		t.Fatalf("ListProjectOperations: %v", err)
+	} else {
+		apitest.DecodedAsSent(t, "ListProjectOperations", out, last.Body, jsonOpts)
+
+		if out != nil && out.unknownEnum() {
+			t.Errorf("ListProjectOperations: holds a value of an enum the specification does not list")
+		}
+	}
+
+	if out, err := c.ListProjectOperations(ctx, "small-boat-45369192", &ListProjectOperationsParams{}); err != nil {
+		t.Fatalf("ListProjectOperations: %v", err)
+	} else {
+		apitest.DecodedAsSent(t, "ListProjectOperations", out, last.Body, jsonOpts)
+
+		if out != nil && out.unknownEnum() {
+			t.Errorf("ListProjectOperations: holds a value of an enum the specification does not list")
+		}
+	}
+
+	if out, err := c.GetProjectBranchRolePassword(ctx, "small-boat-45369192", "br-bold-cake-bfuqi3tm", "reader"); err != nil {
+		t.Fatalf("GetProjectBranchRolePassword: %v", err)
+	} else {
+		apitest.DecodedAsSent(t, "GetProjectBranchRolePassword", out, last.Body, jsonOpts)
+	}
+
+	if out, err := c.CreateProjectBranchDatabase(ctx, "small-boat-45369192", "br-bold-cake-bfuqi3tm", DatabaseCreateRequest{
+		Database: DatabaseCreateRequestDatabase{
+			Name:      "reports",
+			OwnerName: "reader",
+		},
+	}); err != nil {
+		t.Fatalf("CreateProjectBranchDatabase: %v", err)
+	} else {
+		apitest.DecodedAsSent(t, "CreateProjectBranchDatabase", out, last.Body, jsonOpts)
+
+		if out != nil && out.unknownEnum() {
+			t.Errorf("CreateProjectBranchDatabase: holds a value of an enum the specification does not list")
+		}
+	}
+
+	if out, err := c.ListProjectOperations(ctx, "small-boat-45369192", &ListProjectOperationsParams{}); err != nil {
+		t.Fatalf("ListProjectOperations: %v", err)
+	} else {
+		apitest.DecodedAsSent(t, "ListProjectOperations", out, last.Body, jsonOpts)
+
+		if out != nil && out.unknownEnum() {
+			t.Errorf("ListProjectOperations: holds a value of an enum the specification does not list")
+		}
+	}
+
+	if out, err := c.ListProjectOperations(ctx, "small-boat-45369192", &ListProjectOperationsParams{}); err != nil {
+		t.Fatalf("ListProjectOperations: %v", err)
+	} else {
+		apitest.DecodedAsSent(t, "ListProjectOperations", out, last.Body, jsonOpts)
+
+		if out != nil && out.unknownEnum() {
+			t.Errorf("ListProjectOperations: holds a value of an enum the specification does not list")
+		}
+	}
+
+	if out, err := c.ListProjectBranchDatabases(ctx, "small-boat-45369192", "br-bold-cake-bfuqi3tm"); err != nil {
+		t.Fatalf("ListProjectBranchDatabases: %v", err)
+	} else {
+		apitest.DecodedAsSent(t, "ListProjectBranchDatabases", out, last.Body, jsonOpts)
+	}
+
+	if out, err := c.GetProjectBranchDatabase(ctx, "small-boat-45369192", "br-bold-cake-bfuqi3tm", "reports"); err != nil {
+		t.Fatalf("GetProjectBranchDatabase: %v", err)
+	} else {
+		apitest.DecodedAsSent(t, "GetProjectBranchDatabase", out, last.Body, jsonOpts)
+	}
+
+	if out, err := c.UpdateProjectBranchDatabase(ctx, "small-boat-45369192", "br-bold-cake-bfuqi3tm", "reports", DatabaseUpdateRequest{
+		Database: DatabaseUpdateRequestDatabase{
+			OwnerName: "owner",
+		},
+	}); err != nil {
+		t.Fatalf("UpdateProjectBranchDatabase: %v", err)
+	} else {
+		apitest.DecodedAsSent(t, "UpdateProjectBranchDatabase", out, last.Body, jsonOpts)
+
+		if out != nil && out.unknownEnum() {
+			t.Errorf("UpdateProjectBranchDatabase: holds a value of an enum the specification does not list")
+		}
+	}
+
+	if out, err := c.ListProjectOperations(ctx, "small-boat-45369192", &ListProjectOperationsParams{}); err != nil {
+		t.Fatalf("ListProjectOperations: %v", err)
+	} else {
+		apitest.DecodedAsSent(t, "ListProjectOperations", out, last.Body, jsonOpts)
+
+		if out != nil && out.unknownEnum() {
+			t.Errorf("ListProjectOperations: holds a value of an enum the specification does not list")
+		}
+	}
+
+	if out, err := c.ListProjectBranchEndpoints(ctx, "small-boat-45369192", "br-bold-cake-bfuqi3tm"); err != nil {
+		t.Fatalf("ListProjectBranchEndpoints: %v", err)
+	} else {
+		apitest.DecodedAsSent(t, "ListProjectBranchEndpoints", out, last.Body, jsonOpts)
+
+		if out != nil && out.unknownEnum() {
+			t.Errorf("ListProjectBranchEndpoints: holds a value of an enum the specification does not list")
+		}
+	}
+
+	if out, err := c.ListProjectEndpoints(ctx, "small-boat-45369192"); err != nil {
+		t.Fatalf("ListProjectEndpoints: %v", err)
+	} else {
+		apitest.DecodedAsSent(t, "ListProjectEndpoints", out, last.Body, jsonOpts)
+
+		if out != nil && out.unknownEnum() {
+			t.Errorf("ListProjectEndpoints: holds a value of an enum the specification does not list")
+		}
+	}
+
+	if out, err := c.GetProjectEndpoint(ctx, "small-boat-45369192", "ep-polished-pine-bfgrl5el"); err != nil {
+		t.Fatalf("GetProjectEndpoint: %v", err)
+	} else {
+		apitest.DecodedAsSent(t, "GetProjectEndpoint", out, last.Body, jsonOpts)
+
+		if out != nil && out.unknownEnum() {
+			t.Errorf("GetProjectEndpoint: holds a value of an enum the specification does not list")
+		}
+	}
+
+	if out, err := c.GetConnectionURI(ctx, "small-boat-45369192", GetConnectionURIParams{
+		BranchID:     "br-bold-cake-bfuqi3tm",
+		DatabaseName: "reports",
+		RoleName:     "owner",
+		Pooled:       true,
+	}); err != nil {
+		t.Fatalf("GetConnectionURI: %v", err)
+	} else {
+		apitest.DecodedAsSent(t, "GetConnectionURI", out, last.Body, jsonOpts)
+	}
+
+	if out, err := c.SuspendProjectEndpoint(ctx, "small-boat-45369192", "ep-polished-pine-bfgrl5el"); err != nil {
+		t.Fatalf("SuspendProjectEndpoint: %v", err)
+	} else {
+		apitest.DecodedAsSent(t, "SuspendProjectEndpoint", out, last.Body, jsonOpts)
+
+		if out != nil && out.unknownEnum() {
+			t.Errorf("SuspendProjectEndpoint: holds a value of an enum the specification does not list")
+		}
+	}
+
+	if out, err := c.ListProjectOperations(ctx, "small-boat-45369192", &ListProjectOperationsParams{}); err != nil {
+		t.Fatalf("ListProjectOperations: %v", err)
+	} else {
+		apitest.DecodedAsSent(t, "ListProjectOperations", out, last.Body, jsonOpts)
+
+		if out != nil && out.unknownEnum() {
+			t.Errorf("ListProjectOperations: holds a value of an enum the specification does not list")
+		}
+	}
+
+	if out, err := c.ListProjectOperations(ctx, "small-boat-45369192", &ListProjectOperationsParams{}); err != nil {
+		t.Fatalf("ListProjectOperations: %v", err)
+	} else {
+		apitest.DecodedAsSent(t, "ListProjectOperations", out, last.Body, jsonOpts)
+
+		if out != nil && out.unknownEnum() {
+			t.Errorf("ListProjectOperations: holds a value of an enum the specification does not list")
+		}
+	}
+
+	if out, err := c.ListProjectOperations(ctx, "small-boat-45369192", &ListProjectOperationsParams{
+		Limit: 5,
+	}); err != nil {
+		t.Fatalf("ListProjectOperations: %v", err)
+	} else {
+		apitest.DecodedAsSent(t, "ListProjectOperations", out, last.Body, jsonOpts)
+
+		if out != nil && out.unknownEnum() {
+			t.Errorf("ListProjectOperations: holds a value of an enum the specification does not list")
+		}
+	}
+
+	if out, err := c.GetProjectOperation(ctx, "small-boat-45369192", uuid.MustParse("5136c44e-0606-4ff1-8c7e-70fbf673fd65")); err != nil {
+		t.Fatalf("GetProjectOperation: %v", err)
+	} else {
+		apitest.DecodedAsSent(t, "GetProjectOperation", out, last.Body, jsonOpts)
+
+		if out != nil && out.unknownEnum() {
+			t.Errorf("GetProjectOperation: holds a value of an enum the specification does not list")
+		}
+	}
+
+	if out, err := c.DeleteProjectBranchDatabase(ctx, "small-boat-45369192", "br-bold-cake-bfuqi3tm", "reports"); err != nil {
+		t.Fatalf("DeleteProjectBranchDatabase: %v", err)
+	} else {
+		apitest.DecodedAsSent(t, "DeleteProjectBranchDatabase", out, last.Body, jsonOpts)
+
+		if out != nil && out.unknownEnum() {
+			t.Errorf("DeleteProjectBranchDatabase: holds a value of an enum the specification does not list")
+		}
+	}
+
+	if out, err := c.ListProjectOperations(ctx, "small-boat-45369192", &ListProjectOperationsParams{}); err != nil {
+		t.Fatalf("ListProjectOperations: %v", err)
+	} else {
+		apitest.DecodedAsSent(t, "ListProjectOperations", out, last.Body, jsonOpts)
+
+		if out != nil && out.unknownEnum() {
+			t.Errorf("ListProjectOperations: holds a value of an enum the specification does not list")
+		}
+	}
+
+	if out, err := c.ListProjectOperations(ctx, "small-boat-45369192", &ListProjectOperationsParams{}); err != nil {
+		t.Fatalf("ListProjectOperations: %v", err)
+	} else {
+		apitest.DecodedAsSent(t, "ListProjectOperations", out, last.Body, jsonOpts)
+
+		if out != nil && out.unknownEnum() {
+			t.Errorf("ListProjectOperations: holds a value of an enum the specification does not list")
+		}
+	}
+
+	if out, err := c.DeleteProjectBranchRole(ctx, "small-boat-45369192", "br-bold-cake-bfuqi3tm", "reader"); err != nil {
+		t.Fatalf("DeleteProjectBranchRole: %v", err)
+	} else {
+		apitest.DecodedAsSent(t, "DeleteProjectBranchRole", out, last.Body, jsonOpts)
+
+		if out != nil && out.unknownEnum() {
+			t.Errorf("DeleteProjectBranchRole: holds a value of an enum the specification does not list")
+		}
+	}
+
+	if out, err := c.ListProjectOperations(ctx, "small-boat-45369192", &ListProjectOperationsParams{}); err != nil {
+		t.Fatalf("ListProjectOperations: %v", err)
+	} else {
+		apitest.DecodedAsSent(t, "ListProjectOperations", out, last.Body, jsonOpts)
+
+		if out != nil && out.unknownEnum() {
+			t.Errorf("ListProjectOperations: holds a value of an enum the specification does not list")
+		}
+	}
+
+	if out, err := c.DeleteProjectBranch(ctx, "small-boat-45369192", "br-bold-cake-bfuqi3tm"); err != nil {
+		t.Fatalf("DeleteProjectBranch: %v", err)
+	} else {
+		apitest.DecodedAsSent(t, "DeleteProjectBranch", out, last.Body, jsonOpts)
+
+		if out != nil && out.unknownEnum() {
+			t.Errorf("DeleteProjectBranch: holds a value of an enum the specification does not list")
+		}
+	}
+
+	if out, err := c.ListProjectOperations(ctx, "small-boat-45369192", &ListProjectOperationsParams{}); err != nil {
+		t.Fatalf("ListProjectOperations: %v", err)
+	} else {
+		apitest.DecodedAsSent(t, "ListProjectOperations", out, last.Body, jsonOpts)
+
+		if out != nil && out.unknownEnum() {
+			t.Errorf("ListProjectOperations: holds a value of an enum the specification does not list")
+		}
+	}
+
+	if out, err := c.ListProjectOperations(ctx, "small-boat-45369192", &ListProjectOperationsParams{}); err != nil {
+		t.Fatalf("ListProjectOperations: %v", err)
+	} else {
+		apitest.DecodedAsSent(t, "ListProjectOperations", out, last.Body, jsonOpts)
+
+		if out != nil && out.unknownEnum() {
+			t.Errorf("ListProjectOperations: holds a value of an enum the specification does not list")
+		}
+	}
+
+	if out, err := c.ListProjectOperations(ctx, "small-boat-45369192", &ListProjectOperationsParams{}); err != nil {
+		t.Fatalf("ListProjectOperations: %v", err)
+	} else {
+		apitest.DecodedAsSent(t, "ListProjectOperations", out, last.Body, jsonOpts)
+
+		if out != nil && out.unknownEnum() {
+			t.Errorf("ListProjectOperations: holds a value of an enum the specification does not list")
+		}
+	}
+
+	if out, err := c.DeleteProject(ctx, "small-boat-45369192"); err != nil {
+		t.Fatalf("DeleteProject: %v", err)
+	} else {
+		apitest.DecodedAsSent(t, "DeleteProject", out, last.Body, jsonOpts)
+
+		if out != nil && out.unknownEnum() {
+			t.Errorf("DeleteProject: holds a value of an enum the specification does not list")
+		}
+	}
+}

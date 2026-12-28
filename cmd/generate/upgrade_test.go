@@ -45,6 +45,12 @@ func TestUpgrade(t *testing.T) {
 		},
 		{"pattern Go cannot compile", `"a":{"pattern":"^(a{1,60}(,a{1,60}){0,99})?$"},"b":{"pattern":"^a{1,60}$"}`, `"a":{},"b":{"pattern":"^a{1,60}$"}`},
 		{"int format", `"a":{"type":"integer","format":"int"},"b":{"type":"integer","format":"int64"}`, `"a":{"type":"integer"},"b":{"type":"integer","format":"int64"}`},
+		{
+			"nullable reference",
+			`"a":{"type":"string","allOf":[{"$ref":"#/x"}],"nullable":true,"description":"d"},"b":{"allOf":[{"$ref":"#/x"}],"type":"object"},` +
+				`"c":{"allOf":[{"$ref":"#/x"},{"$ref":"#/y"}]}`,
+			`"a":{"description":"d","anyOf":[{"$ref":"#/x"},{"type":"null"}]},"b":{"$ref":"#/x"},"c":{"allOf":[{"$ref":"#/x"},{"$ref":"#/y"}]}`,
+		},
 		{"minProperties", `"a":{"type":"object","minProperties":1}`, `"a":{"type":"object"}`},
 	} {
 		t.Run(tc.name, func(t *testing.T) {

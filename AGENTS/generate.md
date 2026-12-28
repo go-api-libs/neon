@@ -6,7 +6,8 @@ Claude Code session or CI, together with Neon's API reference, `api/api.md`.
 
 Upstream writes OpenAPI 3.0; the openapi library reads 3.1. `upgrade.go`
 turns the one into the other by rules, before the library reads it:
-`nullable` becomes a `"null"` type, boolean `exclusiveMinimum` and
+`nullable` becomes a `"null"` type, a nullable `allOf` of one reference, its
+type repeated beside it, becomes an `anyOf` of the reference and null, boolean `exclusiveMinimum` and
 `exclusiveMaximum` become the bounds themselves, and a pattern Go's regexp
 package cannot compile, the format `int` and `minProperties` are dropped.
 `bearerOnly` keeps the `BearerAuth` scheme alone, the API keys Neon's

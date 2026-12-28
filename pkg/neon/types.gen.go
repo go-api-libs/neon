@@ -21,9 +21,11 @@ var jsonOpts = json.JoinOptions(
 	json.RejectUnknownMembers(true),
 	json.WithMarshalers(json.JoinMarshalers(
 		json.MarshalToFunc(jsonutil.URLMarshal),
+		json.MarshalToFunc(jsonutil.DurationMarshalIntMilli),
 	)),
 	json.WithUnmarshalers(json.JoinUnmarshalers(
 		json.UnmarshalFromFunc(jsonutil.URLUnmarshal),
+		json.UnmarshalFromFunc(jsonutil.DurationUnmarshalIntMilli),
 		json.UnmarshalFromFunc(jsonutil.TimeUnmarshalEmptyAsZero),
 	)),
 )
@@ -36,6 +38,7 @@ var jsonOptsLenient = json.JoinOptions(jsonOpts, json.RejectUnknownMembers(false
 // It fails on a value of an enum the specification does not list, so that the API never sees one.
 var jsonOptsRequest = json.JoinOptions(jsonOpts, json.WithMarshalers(json.JoinMarshalers(
 	json.MarshalToFunc(jsonutil.URLMarshal),
+	json.MarshalToFunc(jsonutil.DurationMarshalIntMilli),
 	json.MarshalToFunc(api.KnownEnum[AuthProvider]),
 	json.MarshalToFunc(api.KnownEnum[BucketAccessLevel]),
 	json.MarshalToFunc(api.KnownEnum[CreatorRole]),
@@ -1172,7 +1175,10 @@ type Branch struct {
 	// with `include_deleted=true`.
 	//
 	// This is part of the Branch Recovery feature, which is in preview and not available to all users.
-	Recovery BranchRecoveryInfo `json:"recovery,omitzero"`
+	Recovery    BranchRecoveryInfo `json:"recovery,omitzero"`
+	PgVersion   int                `json:"pg_version,omitzero"`
+	Slug        string             `json:"slug,omitzero"`
+	ProjectSlug string             `json:"project_slug,omitzero"`
 }
 
 // unknownEnum reports whether v holds a value of an enum the specification does not list, a response debug mode
@@ -2311,7 +2317,7 @@ type DataAPIReponse struct {
 	// The status of the Neon Data API deployment
 	Status string `json:"status"`
 	// Configuration settings for the Data API (SubZero only)
-	Settings struct{} `json:"settings,omitzero"`
+	Settings DataAPISettings `json:"settings,omitzero"`
 	// List of available database schemas (SubZero only)
 	AvailableSchemas []string `json:"available_schemas,omitzero"`
 	// When `settings` and `available_schemas` were read from the database. While the
@@ -2578,7 +2584,12 @@ type Endpoint struct {
 	// Compute provisioner. `k8s-neonvm` (default) supports Autoscaling; `k8s-pod` is fixed-size compute. Also `docker` and `serverless-platform`.
 	Provisioner Provisioner `json:"provisioner"`
 	// Attached compute's release version number.
-	ComputeReleaseVersion string `json:"compute_release_version,omitzero"`
+	ComputeReleaseVersion string        `json:"compute_release_version,omitzero"`
+	Hosts                 EndpointHosts `json:"hosts,omitzero"`
+	Slug                  string        `json:"slug,omitzero"`
+	BranchSlug            string        `json:"branch_slug,omitzero"`
+	ProjectSlug           string        `json:"project_slug,omitzero"`
+	Group                 EndpointGroup `json:"group,omitzero"`
 }
 
 // unknownEnum reports whether v holds a value of an enum the specification does not list, a response debug mode
@@ -2633,6 +2644,41 @@ type EndpointCreateRequestEndpoint struct {
 	SuspendTimeoutSeconds *SuspendTimeoutSeconds `json:"suspend_timeout_seconds,omitzero"`
 	// Optional name of the compute endpoint
 	Name string `json:"name,omitzero"`
+}
+
+// EndpointGroup defines a model
+type EndpointGroup struct {
+	Size                     EndpointGroupSize     `json:"size"`
+	AllowReadableSecondaries bool                  `json:"allow_readable_secondaries"`
+	Computes                 EndpointGroupComputes `json:"computes"`
+}
+
+// EndpointGroupCompute defines a model
+type EndpointGroupCompute struct {
+	BindingID         string    `json:"binding_id"`
+	CurrentState      string    `json:"current_state"`
+	PendingState      string    `json:"pending_state,omitzero"`
+	Role              string    `json:"role"`
+	ComputeHost       string    `json:"compute_host"`
+	ComputePooledHost string    `json:"compute_pooled_host"`
+	CreatedAt         time.Time `json:"created_at"`
+	UpdatedAt         time.Time `json:"updated_at"`
+	StartedAt         time.Time `json:"started_at,omitzero"`
+}
+
+// EndpointGroupComputes defines a model
+type EndpointGroupComputes []EndpointGroupCompute
+
+// EndpointGroupSize defines a model
+type EndpointGroupSize struct {
+	Min int `json:"min"`
+	Max int `json:"max"`
+}
+
+// EndpointHosts defines a model
+type EndpointHosts struct {
+	ReadWriteHost       string `json:"read_write_host"`
+	ReadWritePooledHost string `json:"read_write_pooled_host"`
 }
 
 // EndpointOperations defines a model
@@ -4231,7 +4277,7 @@ type Operation struct {
 	// A timestamp indicating when the operation status was last updated
 	UpdatedAt time.Time `json:"updated_at"`
 	// The total duration of the operation in milliseconds
-	TotalDurationMs int32 `json:"total_duration_ms"`
+	TotalDuration time.Duration `json:"total_duration_ms"`
 }
 
 // unknownEnum reports whether v holds a value of an enum the specification does not list, a response debug mode
@@ -4732,15 +4778,22 @@ type Project struct {
 	// A timestamp indicating when project update begins. If set, computes might experience a brief restart around this time.
 	MaintenanceScheduledFor time.Time `json:"maintenance_scheduled_for,omitzero"`
 	// A timestamp indicating when HIPAA was enabled for this project
-	HipaaEnabledAt             time.Time `json:"hipaa_enabled_at,omitzero"`
-	EffectiveProjectPermission string    `json:"effective_project_permission,omitzero"`
+	HipaaEnabledAt time.Time `json:"hipaa_enabled_at,omitzero"`
+	// The caller's effective permission for a project when
+	// per-project permissions are enabled. `VIEWER` grants read access,
+	// `EDITOR` adds update access, and `ADMIN` grants full management.
+	// Omitted for personal projects, flag-off organizations, and non-user
+	// subjects.
+	EffectiveProjectPermission ProjectPermissionLevel `json:"effective_project_permission,omitzero"`
+	Slug                       string                 `json:"slug,omitzero"`
 }
 
 // unknownEnum reports whether v holds a value of an enum the specification does not list, a response debug mode
 // records.
 func (v *Project) unknownEnum() bool {
 	return v.Settings.unknownEnum() ||
-		v.Owner.unknownEnum()
+		v.Owner.unknownEnum() ||
+		v.EffectiveProjectPermission != "" && !v.EffectiveProjectPermission.Valid()
 }
 
 // ProjectAdvisorSecurityIssues defines a model
@@ -5278,14 +5331,20 @@ type ProjectListItem struct {
 	// A timestamp indicating when the project was deleted
 	DeletedAt time.Time `json:"deleted_at,omitzero"`
 	// A timestamp indicating the project will be recoverable until this date and time.
-	RecoverableUntil           time.Time `json:"recoverable_until,omitzero"`
-	EffectiveProjectPermission string    `json:"effective_project_permission,omitzero"`
+	RecoverableUntil time.Time `json:"recoverable_until,omitzero"`
+	// The caller's effective permission for a project when
+	// per-project permissions are enabled. `VIEWER` grants read access,
+	// `EDITOR` adds update access, and `ADMIN` grants full management.
+	// Omitted for personal projects, flag-off organizations, and non-user
+	// subjects.
+	EffectiveProjectPermission ProjectPermissionLevel `json:"effective_project_permission,omitzero"`
 }
 
 // unknownEnum reports whether v holds a value of an enum the specification does not list, a response debug mode
 // records.
 func (v *ProjectListItem) unknownEnum() bool {
-	return v.Settings.unknownEnum()
+	return v.Settings.unknownEnum() ||
+		v.EffectiveProjectPermission != "" && !v.EffectiveProjectPermission.Valid()
 }
 
 // List of projects accessible to the caller. Projects that exist but could not be retrieved are identified in `unavailable_project_ids`.

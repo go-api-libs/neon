@@ -15,6 +15,7 @@ func upgrade(doc *node) error {
 	}
 
 	return doc.walk(func(obj *node) error {
+		nullableRef(obj)
 		nullable(obj)
 		exclusiveBounds(obj)
 		goPattern(obj)
@@ -23,6 +24,30 @@ func upgrade(doc *node) error {
 
 		return nil
 	})
+}
+
+// nullableRef turns 3.0's way to make a reference nullable, a "nullable" schema whose allOf is the reference alone,
+// its type repeated beside it, into 3.1's: the reference or null. Where it is not nullable, the reference itself.
+func nullableRef(obj *node) {
+	all := obj.get("allOf")
+	if all == nil || len(all.items) != 1 || all.items[0].get("$ref") == nil {
+		return
+	}
+
+	ref := all.items[0]
+	isNullable, _ := obj.get("nullable").isBool()
+
+	obj.del("type")
+	obj.del("nullable")
+	obj.del("allOf")
+
+	if !isNullable {
+		obj.set("$ref", ref.get("$ref"))
+		return
+	}
+
+	null := &node{kind: '{', members: []member{{"type", quoted("null")}}}
+	obj.set("anyOf", &node{kind: '[', items: []*node{ref, null}})
 }
 
 // nullable turns 3.0's "nullable": true into 3.1's "null" among the types.

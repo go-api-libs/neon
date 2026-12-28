@@ -5145,13 +5145,6 @@
         },
         "x-stability-level": "beta"
       }
-    },
-    "/": {
-      "servers": [
-        {
-          "url": "://"
-        }
-      ]
     }
   },
   "components": {
@@ -5412,11 +5405,13 @@
         "properties": {
           "type": {
             "description": "Kind of resource the annotation is attached to, for example \"branch\" or \"endpoint\".",
-            "type": "string"
+            "type": "string",
+            "example": ""
           },
           "id": {
             "description": "The annotated object's ID.",
-            "type": "string"
+            "type": "string",
+            "example": ""
           }
         },
         "required": [
@@ -5699,7 +5694,8 @@
           "id": {
             "description": "The API key's unique numeric ID. Distinct from the API key token (`key`).",
             "type": "integer",
-            "format": "int64"
+            "format": "int64",
+            "example": 3691228
           },
           "name": {
             "description": "The user-specified API key name",
@@ -5708,7 +5704,8 @@
           "created_at": {
             "description": "A timestamp indicating when the API key was created",
             "type": "string",
-            "format": "date-time"
+            "format": "date-time",
+            "example": "2026-12-28T20:38:11Z"
           },
           "created_by": {
             "$ref": "#/components/schemas/ApiKeyCreatorData"
@@ -5719,7 +5716,8 @@
               "string",
               "null"
             ],
-            "format": "date-time"
+            "format": "date-time",
+            "example": "2026-12-28T20:53:08Z"
           },
           "last_used_from_addr": {
             "description": "The IP address from which the API key was last used",
@@ -6082,7 +6080,8 @@
           "scale_v3",
           "business",
           "vercel_pg_legacy"
-        ]
+        ],
+        "example": "build"
       },
       "Branch": {
         "type": "object",
@@ -6090,30 +6089,36 @@
           "id": {
             "description": "The branch ID. This value is generated when a branch is created. A `branch_id` value has a `br` prefix. For example: `br-small-term-683261`.\n",
             "type": "string",
-            "pattern": "^[a-z0-9-]{1,60}$"
+            "pattern": "^[a-z0-9-]{1,60}$",
+            "example": "br-dry-truth-bfxsiykx"
           },
           "project_id": {
             "description": "The ID of the project this branch belongs to.",
             "type": "string",
-            "pattern": "^[a-z0-9-]{1,60}$"
+            "pattern": "^[a-z0-9-]{1,60}$",
+            "example": "small-boat-45369192"
           },
           "parent_id": {
             "description": "The `branch_id` of the parent branch\n",
             "type": "string",
-            "pattern": "^[a-z0-9-]{1,60}$"
+            "pattern": "^[a-z0-9-]{1,60}$",
+            "example": "br-dry-truth-bfxsiykx"
           },
           "parent_lsn": {
             "description": "The Log Sequence Number (LSN) on the parent branch from which this branch was created.\nWhen restoring a branch using the `POST /projects/{project_id}/branches/{branch_id}/restore` endpoint,\nthis value isn’t finalized until all operations related to the restore have completed successfully.\n",
-            "type": "string"
+            "type": "string",
+            "example": "0/19EEB10"
           },
           "parent_timestamp": {
             "description": "The point in time on the parent branch from which this branch was created.\nWhen restoring a branch using the `POST /projects/{project_id}/branches/{branch_id}/restore` endpoint,\nthis value isn’t finalized until all operations related to the restore have completed successfully.\nAfter all the operations completed, this value might stay empty.\n",
             "type": "string",
-            "format": "date-time"
+            "format": "date-time",
+            "example": "2026-12-28T20:53:11Z"
           },
           "name": {
             "description": "The branch name\n",
-            "type": "string"
+            "type": "string",
+            "example": "main"
           },
           "current_state": {
             "$ref": "#/components/schemas/BranchState"
@@ -6124,7 +6129,8 @@
           "state_changed_at": {
             "description": "A UTC timestamp indicating when the `current_state` began\n",
             "type": "string",
-            "format": "date-time"
+            "format": "date-time",
+            "example": "2026-12-28T20:53:08Z"
           },
           "logical_size": {
             "description": "The logical size of the branch, in bytes\n",
@@ -6133,7 +6139,8 @@
           },
           "creation_source": {
             "description": "The branch creation source\n",
-            "type": "string"
+            "type": "string",
+            "example": "console"
           },
           "primary": {
             "description": "Deprecated. Use the `default` field. Whether the branch is the project's primary branch.\n",
@@ -6152,37 +6159,44 @@
             "description": "Deprecated. Use `compute_time_seconds` instead. CPU seconds used by all of the branch's compute endpoints, including deleted ones. This value is reset at the beginning of each billing period.\n",
             "type": "integer",
             "format": "int64",
+            "example": 0,
             "deprecated": true
           },
           "compute_time_seconds": {
             "description": "Total Postgres compute time consumed by this branch during the current billing period, in CU-seconds (weighted by compute size). Divide by 3600 for CU-hours.\nNot intended for billing or metering. For billing, use `/consumption_history/v2/branches`.\n",
             "type": "integer",
-            "format": "int64"
+            "format": "int64",
+            "example": 0
           },
           "active_time_seconds": {
             "description": "Total time this branch's compute has been active during the current billing period, in seconds (not weighted by compute size). Distinct from `compute_time_seconds`, which is CU-weighted.\nNot intended for billing or metering. For billing, use `/consumption_history/v2/branches`.\n",
             "type": "integer",
-            "format": "int64"
+            "format": "int64",
+            "example": 0
           },
           "written_data_bytes": {
             "description": "Data written by this branch during the current billing period, in bytes.\nNot intended for billing or metering. For billing, use `/consumption_history/v2/branches`.\n",
             "type": "integer",
-            "format": "int64"
+            "format": "int64",
+            "example": 0
           },
           "data_transfer_bytes": {
             "description": "Total data transferred out of the branch, in bytes. Used as a consumption metric.\nNot intended for billing or metering. For billing, use `/consumption_history/v2/branches`.\n",
             "type": "integer",
-            "format": "int64"
+            "format": "int64",
+            "example": 0
           },
           "created_at": {
             "description": "A timestamp indicating when the branch was created\n",
             "type": "string",
-            "format": "date-time"
+            "format": "date-time",
+            "example": "2026-12-28T20:53:08Z"
           },
           "updated_at": {
             "description": "A timestamp indicating when the branch was last updated\n",
             "type": "string",
-            "format": "date-time"
+            "format": "date-time",
+            "example": "2026-12-28T20:53:08Z"
           },
           "ttl_interval_seconds": {
             "description": "The time-to-live (TTL) duration originally configured for the branch, in seconds. This read-only value represents the interval between the time `expires_at` was set and the expiration timestamp itself. It is preserved to ensure the same TTL duration is reapplied when resetting the branch from its parent, and only updates when a new `expires_at` value is set.\n\nAccess to this feature is currently limited to participants in the Early Access Program.\n",
@@ -6224,6 +6238,18 @@
           },
           "recovery": {
             "$ref": "#/components/schemas/BranchRecoveryInfo"
+          },
+          "pg_version": {
+            "type": "integer",
+            "example": 18
+          },
+          "slug": {
+            "type": "string",
+            "example": "br-dry-truth-bfxsiykx"
+          },
+          "project_slug": {
+            "type": "string",
+            "example": "small-boat-45369192"
           }
         },
         "required": [
@@ -6355,13 +6381,15 @@
           "parent_id": {
             "description": "The `branch_id` of the parent branch. If omitted or empty, the branch will be created from the project's default branch.\n",
             "type": "string",
-            "pattern": "^[a-z0-9-]{1,60}$"
+            "pattern": "^[a-z0-9-]{1,60}$",
+            "example": "br-dry-truth-bfxsiykx"
           },
           "name": {
             "description": "The branch name\n",
             "type": "string",
             "minLength": 1,
-            "maxLength": 256
+            "maxLength": 256,
+            "example": "dev"
           },
           "parent_lsn": {
             "description": "A Log Sequence Number (LSN) on the parent branch. The branch will be created with data from this LSN.\n",
@@ -6683,7 +6711,8 @@
       },
       "BranchState": {
         "description": "The branch’s state, indicating if it is initializing, ready for use, or archived.\n  * 'init' - the branch is being created but is not available for querying.\n  * 'resetting' - the branch is being reset to a specific point in time or LSN and is not yet available for querying.\n  * 'ready' - the branch is fully operational and ready for querying. Expect normal query response times.\n  * 'archived' - the branch is stored in cost-effective archival Postgres storage. Expect slow query response times.\n",
-        "type": "string"
+        "type": "string",
+        "example": "init"
       },
       "BranchStorage": {
         "type": "object",
@@ -6765,7 +6794,8 @@
             "description": "New display name for the branch.",
             "type": "string",
             "minLength": 1,
-            "maxLength": 256
+            "maxLength": 256,
+            "example": "dev-renamed"
           },
           "protected": {
             "description": "Whether the branch is protected. Protected branches (and their computes) cannot be deleted, archived, or reset, and block deletion of the project. Can be gated by `protected_branches_only` in the IP allowlist. Paid plans only.\n",
@@ -6794,7 +6824,8 @@
         "properties": {
           "count": {
             "description": "Total number of branches in the project.",
-            "type": "integer"
+            "type": "integer",
+            "example": 1
           }
         },
         "required": [
@@ -6973,7 +7004,9 @@
       },
       "ComputeUnit": {
         "type": "number",
-        "minimum": 0.25
+        "format": "double",
+        "minimum": 0.25,
+        "example": 0.25
       },
       "ConnectionDetails": {
         "type": "object",
@@ -7007,7 +7040,8 @@
         "properties": {
           "database": {
             "description": "Name of the Postgres database used in the connection URI.\n",
-            "type": "string"
+            "type": "string",
+            "example": "app"
           },
           "password": {
             "description": "Authentication password for the role, used in the connection URI.\n",
@@ -7015,15 +7049,18 @@
           },
           "role": {
             "description": "Postgres role used to authenticate the database connection.\n",
-            "type": "string"
+            "type": "string",
+            "example": "owner"
           },
           "host": {
             "description": "Hostname of the compute endpoint. Use `pooler_host` for the pooled connection hostname.\n",
-            "type": "string"
+            "type": "string",
+            "example": "ep-icy-glitter-bflsubd7.c-5.us-west-2.aws.neon.tech"
           },
           "pooler_host": {
             "description": "PgBouncer (transaction mode) pooled host, the `-pooler` variant of `host`. Connect through it to work around the Postgres `max_connections` limit for serverless or connection-per-request workloads.\n",
-            "type": "string"
+            "type": "string",
+            "example": "ep-icy-glitter-bflsubd7-pooler.c-5.us-west-2.aws.neon.tech"
           }
         },
         "required": [
@@ -7849,7 +7886,8 @@
           "active_seconds_limit": {
             "description": "Control plane observes active endpoints of a user this amount of wall-clock time.\n",
             "type": "integer",
-            "format": "int64"
+            "format": "int64",
+            "example": 0
           },
           "billing_account": {
             "description": "Billing account associated with the current user, including plan and subscription details.",
@@ -7889,17 +7927,20 @@
           "projects_limit": {
             "description": "Maximum number of projects the account is allowed to create under the current plan.",
             "type": "integer",
-            "format": "int64"
+            "format": "int64",
+            "example": 0
           },
           "branches_limit": {
             "description": "Maximum number of branches allowed for the account under the current plan.",
             "type": "integer",
-            "format": "int64"
+            "format": "int64",
+            "example": 0
           },
           "max_autoscaling_limit": {
             "description": "The maximum autoscaling limit in Compute Units.\nA value of 0 indicates no limit is configured.\n",
             "type": "number",
-            "format": "double"
+            "format": "double",
+            "example": 0
           },
           "compute_seconds_limit": {
             "description": "Maximum Postgres compute time, in seconds, allowed under the account's current plan.",
@@ -7908,7 +7949,8 @@
           },
           "plan": {
             "description": "Current billing plan for the user's account.",
-            "type": "string"
+            "type": "string",
+            "example": "free"
           }
         },
         "required": [
@@ -7942,11 +7984,13 @@
           },
           "sort_by": {
             "description": "Field by which the results were sorted, echoing the request's sort_by parameter.",
-            "type": "string"
+            "type": "string",
+            "example": "updated_at"
           },
           "sort_order": {
             "description": "Sort order active for this page. Pass back as `sort_order` in the next request to maintain consistent ordering. Valid values are `asc` and `desc`.",
-            "type": "string"
+            "type": "string",
+            "example": "DESC"
           }
         }
       },
@@ -8119,13 +8163,12 @@
           },
           "settings": {
             "description": "Configuration settings for the Data API (SubZero only)",
-            "type": [
-              "object",
-              "null"
-            ],
-            "allOf": [
+            "anyOf": [
               {
                 "$ref": "#/components/schemas/DataAPISettings"
+              },
+              {
+                "type": "null"
               }
             ]
           },
@@ -8245,30 +8288,36 @@
           "id": {
             "description": "The database ID\n",
             "type": "integer",
-            "format": "int64"
+            "format": "int64",
+            "example": 583592
           },
           "branch_id": {
             "description": "The ID of the branch this database belongs to.",
             "type": "string",
-            "pattern": "^[a-z0-9-]{1,60}$"
+            "pattern": "^[a-z0-9-]{1,60}$",
+            "example": "br-dry-truth-bfxsiykx"
           },
           "name": {
             "description": "The database name\n",
-            "type": "string"
+            "type": "string",
+            "example": "app"
           },
           "owner_name": {
             "description": "The name of role that owns the database\n",
-            "type": "string"
+            "type": "string",
+            "example": "owner"
           },
           "created_at": {
             "description": "A timestamp indicating when the database was created\n",
             "type": "string",
-            "format": "date-time"
+            "format": "date-time",
+            "example": "2026-12-28T20:53:08Z"
           },
           "updated_at": {
             "description": "A timestamp indicating when the database was last updated\n",
             "type": "string",
-            "format": "date-time"
+            "format": "date-time",
+            "example": "2026-12-28T20:53:08Z"
           }
         },
         "required": [
@@ -8308,11 +8357,13 @@
         "properties": {
           "name": {
             "description": "Name of the database to create.\n",
-            "type": "string"
+            "type": "string",
+            "example": "reports"
           },
           "owner_name": {
             "description": "The name of the role that owns the database\n",
-            "type": "string"
+            "type": "string",
+            "example": "reader"
           }
         },
         "required": [
@@ -8369,7 +8420,8 @@
           },
           "owner_name": {
             "description": "The name of the role that owns the database\n",
-            "type": "string"
+            "type": "string",
+            "example": "owner"
           }
         }
       },
@@ -8482,12 +8534,14 @@
         "properties": {
           "host": {
             "description": "The hostname of the compute endpoint. This is the hostname specified when connecting to a Neon database.\n",
-            "type": "string"
+            "type": "string",
+            "example": "ep-icy-glitter-bflsubd7.c-5.us-west-2.aws.neon.tech"
           },
           "id": {
             "description": "The compute endpoint ID. Compute endpoint IDs have an `ep-` prefix. For example: `ep-little-smoke-851426`\n",
             "type": "string",
-            "pattern": "^[a-z0-9-]{1,60}$"
+            "pattern": "^[a-z0-9-]{1,60}$",
+            "example": "ep-icy-glitter-bflsubd7"
           },
           "name": {
             "description": "Optional name of the compute endpoint\n",
@@ -8496,12 +8550,14 @@
           "project_id": {
             "description": "The ID of the project this compute endpoint belongs to.",
             "type": "string",
-            "pattern": "^[a-z0-9-]{1,60}$"
+            "pattern": "^[a-z0-9-]{1,60}$",
+            "example": "small-boat-45369192"
           },
           "branch_id": {
             "description": "The ID of the branch this compute endpoint belongs to.",
             "type": "string",
-            "pattern": "^[a-z0-9-]{1,60}$"
+            "pattern": "^[a-z0-9-]{1,60}$",
+            "example": "br-dry-truth-bfxsiykx"
           },
           "autoscaling_limit_min_cu": {
             "description": "The minimum number of Compute Units\n",
@@ -8551,26 +8607,31 @@
           "last_active": {
             "description": "A timestamp indicating when the compute endpoint was last active\n",
             "type": "string",
-            "format": "date-time"
+            "format": "date-time",
+            "example": "2026-12-28T20:53:16Z"
           },
           "creation_source": {
             "description": "The compute endpoint creation source\n",
-            "type": "string"
+            "type": "string",
+            "example": "console"
           },
           "created_at": {
             "description": "A timestamp indicating when the compute endpoint was created\n",
             "type": "string",
-            "format": "date-time"
+            "format": "date-time",
+            "example": "2026-12-28T20:53:08Z"
           },
           "updated_at": {
             "description": "A timestamp indicating when the compute endpoint was last updated\n",
             "type": "string",
-            "format": "date-time"
+            "format": "date-time",
+            "example": "2026-12-28T20:53:08Z"
           },
           "started_at": {
             "description": "A timestamp indicating when the compute endpoint was last started\n",
             "type": "string",
-            "format": "date-time"
+            "format": "date-time",
+            "example": "2026-12-28T20:53:13Z"
           },
           "suspended_at": {
             "description": "A timestamp indicating when the compute endpoint was last suspended\n",
@@ -8579,7 +8640,8 @@
           },
           "proxy_host": {
             "description": "Deprecated. Use the `host` property instead.\n",
-            "type": "string"
+            "type": "string",
+            "example": "c-5.us-west-2.aws.neon.tech"
           },
           "suspend_timeout_seconds": {
             "description": "Scale-to-zero idle timeout, in seconds, before the compute suspends. `0` means the plan default applies; `-1` means scale-to-zero is disabled (never suspends).",
@@ -8591,7 +8653,26 @@
           },
           "compute_release_version": {
             "description": "Attached compute's release version number.\n",
-            "type": "string"
+            "type": "string",
+            "example": "18783"
+          },
+          "hosts": {
+            "$ref": "#/components/schemas/EndpointHosts"
+          },
+          "slug": {
+            "type": "string",
+            "example": "ep-icy-glitter-bflsubd7"
+          },
+          "branch_slug": {
+            "type": "string",
+            "example": "br-dry-truth-bfxsiykx"
+          },
+          "project_slug": {
+            "type": "string",
+            "example": "small-boat-45369192"
+          },
+          "group": {
+            "$ref": "#/components/schemas/EndpointGroup"
           }
         },
         "required": [
@@ -8723,6 +8804,118 @@
           "type"
         ]
       },
+      "EndpointGroup": {
+        "type": "object",
+        "properties": {
+          "size": {
+            "$ref": "#/components/schemas/EndpointGroupSize"
+          },
+          "allow_readable_secondaries": {
+            "type": "boolean"
+          },
+          "computes": {
+            "$ref": "#/components/schemas/EndpointGroupComputes"
+          }
+        },
+        "required": [
+          "size",
+          "allow_readable_secondaries",
+          "computes"
+        ]
+      },
+      "EndpointGroupCompute": {
+        "type": "object",
+        "properties": {
+          "binding_id": {
+            "type": "string",
+            "example": "np9"
+          },
+          "current_state": {
+            "type": "string",
+            "example": "init"
+          },
+          "pending_state": {
+            "type": "string",
+            "example": "active"
+          },
+          "role": {
+            "type": "string",
+            "example": "read_write"
+          },
+          "compute_host": {
+            "type": "string",
+            "example": "ep-icy-glitter-bflsubd7-np9.c-5.us-west-2.aws.neon.tech"
+          },
+          "compute_pooled_host": {
+            "type": "string",
+            "example": "ep-icy-glitter-bflsubd7-np9-pooler.c-5.us-west-2.aws.neon.tech"
+          },
+          "created_at": {
+            "type": "string",
+            "format": "date-time",
+            "example": "2026-12-28T20:53:08Z"
+          },
+          "updated_at": {
+            "type": "string",
+            "format": "date-time",
+            "example": "2026-12-28T20:53:08Z"
+          },
+          "started_at": {
+            "type": "string",
+            "format": "date-time",
+            "example": "2026-12-28T20:53:13Z"
+          }
+        },
+        "required": [
+          "binding_id",
+          "current_state",
+          "role",
+          "compute_host",
+          "compute_pooled_host",
+          "created_at",
+          "updated_at"
+        ]
+      },
+      "EndpointGroupComputes": {
+        "type": "array",
+        "items": {
+          "$ref": "#/components/schemas/EndpointGroupCompute"
+        }
+      },
+      "EndpointGroupSize": {
+        "type": "object",
+        "properties": {
+          "min": {
+            "type": "integer",
+            "example": 1
+          },
+          "max": {
+            "type": "integer",
+            "example": 1
+          }
+        },
+        "required": [
+          "min",
+          "max"
+        ]
+      },
+      "EndpointHosts": {
+        "type": "object",
+        "properties": {
+          "read_write_host": {
+            "type": "string",
+            "example": "ep-icy-glitter-bflsubd7.c-5.us-west-2.aws.neon.tech"
+          },
+          "read_write_pooled_host": {
+            "type": "string",
+            "example": "ep-icy-glitter-bflsubd7-pooler.c-5.us-west-2.aws.neon.tech"
+          }
+        },
+        "required": [
+          "read_write_host",
+          "read_write_pooled_host"
+        ]
+      },
       "EndpointOperations": {
         "allOf": [
           {
@@ -8739,6 +8932,7 @@
         "enum": [
           "transaction"
         ],
+        "example": "transaction",
         "deprecated": true,
         "x-sunset": "2026-06-20"
       },
@@ -8779,7 +8973,8 @@
           "init",
           "active",
           "idle"
-        ]
+        ],
+        "example": "init"
       },
       "EndpointType": {
         "description": "Compute endpoint type. `read_write`: the primary read-write endpoint (one per branch). `read_only`: a read replica endpoint (multiple allowed per branch).",
@@ -8787,7 +8982,8 @@
         "enum": [
           "read_only",
           "read_write"
-        ]
+        ],
+        "example": "read_write"
       },
       "EndpointUpdateRequest": {
         "type": "object",
@@ -8885,7 +9081,8 @@
       },
       "ErrorCode": {
         "type": "string",
-        "default": ""
+        "default": "",
+        "example": ""
       },
       "FinalizeRestoreBranch": {
         "type": "object",
@@ -8977,7 +9174,8 @@
         "properties": {
           "request_id": {
             "description": "Unique identifier for the request, useful for debugging.\nYou can set this value manually by including an `X-Request-ID` header in the request. If not provided, the value will be generated automatically.\n",
-            "type": "string"
+            "type": "string",
+            "example": "81c3f4d4-d7f2-49a6-b0f4-a4c9b62fa0c7"
           },
           "code": {
             "description": "Machine-readable code classifying the error type. See `message` for a human-readable explanation.",
@@ -8985,7 +9183,8 @@
           },
           "message": {
             "description": "Error message",
-            "type": "string"
+            "type": "string",
+            "example": "project not found"
           }
         },
         "required": [
@@ -9070,7 +9269,8 @@
           "chatgpt",
           "vercelmp",
           "keycloak"
-        ]
+        ],
+        "example": "keycloak"
       },
       "Invitation": {
         "type": "object",
@@ -9326,16 +9526,19 @@
             "description": "A list of weekdays when the maintenance window is active.\nEncoded as ints, where 1 - Monday, and 7 - Sunday.\n",
             "type": "array",
             "items": {
-              "type": "integer"
+              "type": "integer",
+              "example": 7
             }
           },
           "start_time": {
             "description": "Start time of the maintenance window, in the format of \"HH:MM\". Uses UTC.\n",
-            "type": "string"
+            "type": "string",
+            "example": "12:00"
           },
           "end_time": {
             "description": "End time of the maintenance window, in the format of \"HH:MM\". Uses UTC.\n",
-            "type": "string"
+            "type": "string",
+            "example": "13:00"
           }
         },
         "required": [
@@ -10855,22 +11058,26 @@
           "id": {
             "description": "The operation ID",
             "type": "string",
-            "format": "uuid"
+            "format": "uuid",
+            "example": "f695d463-0371-4907-a0fa-47e8a875035b"
           },
           "project_id": {
             "description": "The ID of the project this operation ran on.",
             "type": "string",
-            "pattern": "^[a-z0-9-]{1,60}$"
+            "pattern": "^[a-z0-9-]{1,60}$",
+            "example": "small-boat-45369192"
           },
           "branch_id": {
             "description": "The ID of the branch this operation ran on.",
             "type": "string",
-            "pattern": "^[a-z0-9-]{1,60}$"
+            "pattern": "^[a-z0-9-]{1,60}$",
+            "example": "br-dry-truth-bfxsiykx"
           },
           "endpoint_id": {
             "description": "The ID of the compute endpoint this operation ran on.",
             "type": "string",
-            "pattern": "^[a-z0-9-]{1,60}$"
+            "pattern": "^[a-z0-9-]{1,60}$",
+            "example": "ep-icy-glitter-bflsubd7"
           },
           "action": {
             "$ref": "#/components/schemas/OperationAction"
@@ -10886,7 +11093,8 @@
           "failures_count": {
             "description": "The number of times the operation failed",
             "type": "integer",
-            "format": "int32"
+            "format": "int32",
+            "example": 0
           },
           "retry_at": {
             "description": "A timestamp indicating when the operation was last retried",
@@ -10896,17 +11104,20 @@
           "created_at": {
             "description": "A timestamp indicating when the operation was created",
             "type": "string",
-            "format": "date-time"
+            "format": "date-time",
+            "example": "2026-12-28T20:53:08Z"
           },
           "updated_at": {
             "description": "A timestamp indicating when the operation status was last updated",
             "type": "string",
-            "format": "date-time"
+            "format": "date-time",
+            "example": "2026-12-28T20:53:08Z"
           },
           "total_duration_ms": {
             "description": "The total duration of the operation in milliseconds",
             "type": "integer",
-            "format": "int32"
+            "format": "duration-ms",
+            "example": 76
           }
         },
         "required": [
@@ -10985,7 +11196,8 @@
           "upgrade_pg_version_restart_compute",
           "upgrade_pg_version_rollback",
           "upgrade_pg_version_cleanup"
-        ]
+        ],
+        "example": "create_timeline"
       },
       "OperationResponse": {
         "type": "object",
@@ -11010,7 +11222,8 @@
           "cancelling",
           "cancelled",
           "skipped"
-        ]
+        ],
+        "example": "running"
       },
       "Operations": {
         "type": "array",
@@ -11125,25 +11338,30 @@
           },
           "handle": {
             "description": "URL-safe identifier for the organization, used in API paths. Distinct from the display name.",
-            "type": "string"
+            "type": "string",
+            "example": "marco-***********************"
           },
           "plan": {
             "description": "Billing plan for the organization, for example `free`, `launch`, or `scale`.",
-            "type": "string"
+            "type": "string",
+            "example": "build_reduced"
           },
           "created_at": {
             "description": "A timestamp indicting when the organization was created\n",
             "type": "string",
-            "format": "date-time"
+            "format": "date-time",
+            "example": "2026-10-24T16:11:12Z"
           },
           "managed_by": {
             "description": "Organizations created via the Console or the API are managed by `console`.\nOrganizations created by other methods can't be deleted via the Console or the API.\n",
-            "type": "string"
+            "type": "string",
+            "example": "console"
           },
           "updated_at": {
             "description": "A timestamp indicating when the organization was updated\n",
             "type": "string",
-            "format": "date-time"
+            "format": "date-time",
+            "example": "2026-11-22T14:22:23Z"
           },
           "allow_hipaa_projects": {
             "description": "If true, allow account to mark projects as HIPAA",
@@ -11280,7 +11498,8 @@
           "cursor": {
             "description": "Cursor marking the last item in this response. Pass it unchanged as the `cursor` query parameter to fetch the next page.",
             "type": "string",
-            "minLength": 1
+            "minLength": 1,
+            "example": "2026-12-28T20:53:08.590385Z"
           }
         },
         "required": [
@@ -11502,46 +11721,54 @@
             "type": "integer",
             "format": "int64",
             "minimum": 0,
+            "example": 0,
             "deprecated": true
           },
           "data_transfer_bytes": {
             "description": "Bytes. Egress traffic from the Neon cloud to the client for given project over the billing period.\nIncludes deleted endpoints. The value has some lag. The value is reset at the beginning of each billing period.\nNot intended for billing or metering. For billing, use `/consumption_history/v2/projects`.\n",
             "type": "integer",
             "format": "int64",
-            "minimum": 0
+            "minimum": 0,
+            "example": 0
           },
           "written_data_bytes": {
             "description": "Bytes. Amount of WAL that travelled through Postgres storage for given project across all branches.\nThe value has some lag. The value is reset at the beginning of each billing period.\nNot intended for billing or metering. For billing, use `/consumption_history/v2/projects`.\n",
             "type": "integer",
             "format": "int64",
-            "minimum": 0
+            "minimum": 0,
+            "example": 0
           },
           "compute_time_seconds": {
             "description": "Seconds. The number of CPU seconds used by the project's compute endpoints, including compute endpoints that have been deleted.\nThe value has some lag. The value is reset at the beginning of each billing period.\nExamples:\n1. An endpoint that uses 1 CPU for 1 second is equal to `compute_time=1`.\n2. An endpoint that uses 2 CPUs simultaneously for 1 second is equal to `compute_time=2`.\nNot intended for billing or metering. For billing, use `/consumption_history/v2/projects`.\n",
             "type": "integer",
             "format": "int64",
-            "minimum": 0
+            "minimum": 0,
+            "example": 0
           },
           "active_time_seconds": {
             "description": "Seconds. Control plane observed endpoints of this project being active this amount of wall-clock time.\nThe value has some lag.\nThe value is reset at the beginning of each billing period.\nNot intended for billing or metering. For billing, use `/consumption_history/v2/projects`.\n",
             "type": "integer",
             "format": "int64",
-            "minimum": 0
+            "minimum": 0,
+            "example": 0
           },
           "cpu_used_sec": {
             "description": "Deprecated. Use `compute_time_seconds` instead.\n",
             "type": "integer",
             "format": "int64",
+            "example": 0,
             "deprecated": true
           },
           "id": {
             "description": "The Neon project ID. Use as the `project_id` path parameter in other endpoints.",
             "type": "string",
-            "pattern": "^[a-z0-9-]{1,60}$"
+            "pattern": "^[a-z0-9-]{1,60}$",
+            "example": "small-boat-45369192"
           },
           "platform_id": {
             "description": "The cloud platform identifier. Currently, only AWS is supported, for which the identifier is `aws`.\n",
-            "type": "string"
+            "type": "string",
+            "example": "aws"
           },
           "region_id": {
             "description": "Cloud region where the resource's Postgres compute and storage reside (for example, `aws-us-east-1`). Valid values are returned by `GET /regions`.\n",
@@ -11550,7 +11777,8 @@
           },
           "name": {
             "description": "The project name\n",
-            "type": "string"
+            "type": "string",
+            "example": "go-api-libs-record"
           },
           "provisioner": {
             "description": "Compute provisioner. `k8s-neonvm` (default) supports Autoscaling; `k8s-pod` is fixed-size compute. Also `docker` and `serverless-platform`.",
@@ -11568,17 +11796,20 @@
           },
           "proxy_host": {
             "description": "The proxy host for the project. This value combines the `region_id`, the `platform_id`, and the Neon domain (`neon.tech`).\n",
-            "type": "string"
+            "type": "string",
+            "example": "c-5.us-west-2.aws.neon.tech"
           },
           "branch_logical_size_limit": {
             "description": "The logical size limit for a branch. The value is in MiB.\n",
             "type": "integer",
-            "format": "int64"
+            "format": "int64",
+            "example": 5120
           },
           "branch_logical_size_limit_bytes": {
             "description": "The logical size limit for a branch. The value is in B.\n",
             "type": "integer",
-            "format": "int64"
+            "format": "int64",
+            "example": 5368709120
           },
           "store_passwords": {
             "description": "Whether or not passwords are stored for roles in the Neon project. Storing passwords facilitates access to Neon features that require authorization.\n",
@@ -11591,38 +11822,45 @@
           },
           "creation_source": {
             "description": "The project creation source\n",
-            "type": "string"
+            "type": "string",
+            "example": "console"
           },
           "history_retention_seconds": {
             "description": "The number of seconds to retain the shared history for all branches in this project.\n",
             "type": "integer",
-            "format": "int32"
+            "format": "int32",
+            "example": 21600
           },
           "created_at": {
             "description": "A timestamp indicating when the project was created\n",
             "type": "string",
-            "format": "date-time"
+            "format": "date-time",
+            "example": "2026-12-28T20:53:08Z"
           },
           "updated_at": {
             "description": "A timestamp indicating when the project was last updated\n",
             "type": "string",
-            "format": "date-time"
+            "format": "date-time",
+            "example": "2026-12-28T20:53:08Z"
           },
           "synthetic_storage_size": {
             "description": "Deprecated: always returns 0. Use the consumption history v2 endpoints (`/consumption_history/v2/projects`, `/consumption_history/v2/branches`) instead.\nThe current space occupied by the project in Postgres storage, in bytes. Synthetic Postgres storage size combines the logical data size and Write-Ahead Log (WAL) size for all branches in a project.\n",
             "type": "integer",
             "format": "int64",
+            "example": 0,
             "deprecated": true
           },
           "consumption_period_start": {
             "description": "A date-time indicating when Neon Cloud started measuring consumption for current consumption period.\n",
             "type": "string",
-            "format": "date-time"
+            "format": "date-time",
+            "example": "0001-01-01T00:00:00Z"
           },
           "consumption_period_end": {
             "description": "A date-time indicating when Neon Cloud plans to stop measuring consumption for current consumption period.\n",
             "type": "string",
-            "format": "date-time"
+            "format": "date-time",
+            "example": "0001-01-01T00:00:00Z"
           },
           "quota_reset_at": {
             "description": "Deprecated. Use the `consumption_period_end` field instead. A timestamp indicating when the project quota resets.\n",
@@ -11642,7 +11880,8 @@
           "compute_last_active_at": {
             "description": "The most recent time when any endpoint of this project was active.\n\nOmitted when observed no activity for endpoints of this project.\n",
             "type": "string",
-            "format": "date-time"
+            "format": "date-time",
+            "example": "2026-12-28T20:53:16Z"
           },
           "org_id": {
             "description": "The Neon organization ID. Returned as `id` from `GET /users/me/organizations`.",
@@ -11661,15 +11900,18 @@
             "format": "date-time"
           },
           "effective_project_permission": {
-            "type": [
-              "string",
-              "null"
-            ],
-            "allOf": [
+            "anyOf": [
               {
                 "$ref": "#/components/schemas/ProjectPermissionLevel"
+              },
+              {
+                "type": "null"
               }
             ]
+          },
+          "slug": {
+            "type": "string",
+            "example": "small-boat-45369192"
           }
         },
         "required": [
@@ -12106,7 +12348,8 @@
             "description": "The project name. If not specified, the name will be identical to the generated project ID",
             "type": "string",
             "minLength": 1,
-            "maxLength": 256
+            "maxLength": 256,
+            "example": "go-api-libs-record"
           },
           "realtime": {
             "description": "Enable Realtime for the default branch with these options.",
@@ -12165,15 +12408,18 @@
             "description": "The default branch name. If not specified, the default branch name, `main`, will be used.\n",
             "type": "string",
             "minLength": 1,
-            "maxLength": 256
+            "maxLength": 256,
+            "example": "main"
           },
           "role_name": {
             "description": "The role name. If not specified, the default role name, `{database_name}_owner`, will be used.\n",
-            "type": "string"
+            "type": "string",
+            "example": "owner"
           },
           "database_name": {
             "description": "The database name. If not specified, the default database name, `neondb`, will be used.\n",
-            "type": "string"
+            "type": "string",
+            "example": "app"
           },
           "annotations": {
             "description": "Arbitrary key-value metadata to attach to the branch.\n",
@@ -12329,13 +12575,12 @@
             "format": "date-time"
           },
           "effective_project_permission": {
-            "type": [
-              "string",
-              "null"
-            ],
-            "allOf": [
+            "anyOf": [
               {
                 "$ref": "#/components/schemas/ProjectPermissionLevel"
+              },
+              {
+                "type": "null"
               }
             ]
           }
@@ -12556,7 +12801,8 @@
           },
           "branches_limit": {
             "description": "Maximum number of branches the owner is allowed to create across their projects.",
-            "type": "integer"
+            "type": "integer",
+            "example": 10
           },
           "subscription_type": {
             "$ref": "#/components/schemas/BillingSubscriptionType"
@@ -12614,7 +12860,8 @@
           "VIEWER",
           "EDITOR",
           "ADMIN"
-        ]
+        ],
+        "example": "ADMIN"
       },
       "ProjectPermissions": {
         "type": "object",
@@ -12794,7 +13041,8 @@
             "description": "The project name",
             "type": "string",
             "minLength": 1,
-            "maxLength": 256
+            "maxLength": 256,
+            "example": "go-api-libs-record-renamed"
           },
           "default_endpoint_settings": {
             "$ref": "#/components/schemas/DefaultEndpointSettings"
@@ -13078,7 +13326,8 @@
           },
           "name": {
             "description": "A short description of the region.",
-            "type": "string"
+            "type": "string",
+            "example": "AWS US East 2 (Ohio)"
           },
           "default": {
             "description": "True if this region is selected by default when no region is specified during project creation.",
@@ -13086,11 +13335,13 @@
           },
           "geo_lat": {
             "description": "The geographical latitude (approximate) for the region. Empty if unknown.",
-            "type": "string"
+            "type": "string",
+            "example": "39.96"
           },
           "geo_long": {
             "description": "The geographical longitude (approximate) for the region. Empty if unknown.",
-            "type": "string"
+            "type": "string",
+            "example": "-83"
           }
         },
         "required": [
@@ -13168,11 +13419,13 @@
           "branch_id": {
             "description": "The ID of the branch this role belongs to.",
             "type": "string",
-            "pattern": "^[a-z0-9-]{1,60}$"
+            "pattern": "^[a-z0-9-]{1,60}$",
+            "example": "br-dry-truth-bfxsiykx"
           },
           "name": {
             "description": "Postgres role name within the branch.\n",
-            "type": "string"
+            "type": "string",
+            "example": "owner"
           },
           "password": {
             "description": "The role password\n",
@@ -13190,12 +13443,14 @@
           "created_at": {
             "description": "A timestamp indicating when the role was created\n",
             "type": "string",
-            "format": "date-time"
+            "format": "date-time",
+            "example": "2026-12-28T20:53:08Z"
           },
           "updated_at": {
             "description": "A timestamp indicating when the role was last updated\n",
             "type": "string",
-            "format": "date-time"
+            "format": "date-time",
+            "example": "2026-12-28T20:53:08Z"
           }
         },
         "required": [
@@ -13247,7 +13502,8 @@
         "properties": {
           "name": {
             "description": "The role name. Cannot exceed 63 bytes in length.\n",
-            "type": "string"
+            "type": "string",
+            "example": "reader"
           },
           "no_login": {
             "description": "Whether to create a role that cannot login.\n",
@@ -14122,7 +14378,8 @@
         "type": "integer",
         "format": "int64",
         "minimum": -1,
-        "maximum": 604800
+        "maximum": 604800,
+        "example": 0
       },
       "TransferProjectsToOrganizationRequest": {
         "type": "object",
@@ -17999,7 +18256,8 @@
         "description": "The branch ID. Defaults to your project's default `branch_id` if not specified.",
         "schema": {
           "type": "string",
-          "pattern": "^[a-z0-9-]{1,60}$"
+          "pattern": "^[a-z0-9-]{1,60}$",
+          "example": "br-bold-cake-bfuqi3tm"
         }
       },
       "branch_id27": {
@@ -18143,7 +18401,8 @@
         "description": "The database name",
         "required": true,
         "schema": {
-          "type": "string"
+          "type": "string",
+          "example": "reports"
         }
       },
       "db_name": {
@@ -18624,7 +18883,8 @@
         "in": "query",
         "description": "Adds the `-pooler` option to the connection URI when set to `true`, creating a pooled connection URI.",
         "schema": {
-          "type": "boolean"
+          "type": "boolean",
+          "example": true
         }
       },
       "prefix": {
@@ -18784,7 +19044,8 @@
         "description": "The role name",
         "required": true,
         "schema": {
-          "type": "string"
+          "type": "string",
+          "example": "owner"
         }
       },
       "role_name2": {
@@ -18801,7 +19062,8 @@
         "in": "query",
         "description": "Search by project `name` or `id`. You can specify partial `name` or `id` values to filter results.",
         "schema": {
-          "type": "string"
+          "type": "string",
+          "example": "go-api-libs-record"
         }
       },
       "search2": {
