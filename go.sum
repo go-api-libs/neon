@@ -20,10 +20,6 @@ github.com/MarkRosemaker/openapi-compress v0.0.0-20261226141713-f5b1aff037f0 h1:
 github.com/MarkRosemaker/openapi-compress v0.0.0-20261226141713-f5b1aff037f0/go.mod h1:pO+MUOg0E3+nsWRFQ/eMcg9ppf1mpBHD9qbN7xg2K1k=
 github.com/MarkRosemaker/openapi-edit v0.0.0-20261225200441-81ddb15c97b3 h1:DQLGObQKksaZQYWB7FHbD6zdxqjQR7IPvz7EShdwVVw=
 github.com/MarkRosemaker/openapi-edit v0.0.0-20261225200441-81ddb15c97b3/go.mod h1:aiIHIBNP/ACXIb5Q8wIxtG961iHuleSSVhL2vH3RKMg=
-github.com/MarkRosemaker/openapi-enrich v0.0.0-20261226141633-6a2b5f1fabde h1:5U/GhLFLyQ9uA2gZlfBfi+5fLkt+kaLWRWgw+ce8VDs=
-github.com/MarkRosemaker/openapi-enrich v0.0.0-20261226141633-6a2b5f1fabde/go.mod h1:PiV6xNEqOheyfJ0Q+7Of5bp5VuIe2FO69xT1upJWru4=
-github.com/MarkRosemaker/openapi-enrich v0.0.0-20261228210305-5ad706950ca2 h1:HWSstpISHpKIoW7z8s4KPGBknGgtLV+8whhITLOfbgs=
-github.com/MarkRosemaker/openapi-enrich v0.0.0-20261228210305-5ad706950ca2/go.mod h1:PiV6xNEqOheyfJ0Q+7Of5bp5VuIe2FO69xT1upJWru4=
 github.com/MarkRosemaker/openapi-enrich v0.0.0-20261228212940-61104287f636 h1:yihcRkT/alxV4C2PzNIUBPWOOvC03RGHl1MK5RPCF4A=
 github.com/MarkRosemaker/openapi-enrich v0.0.0-20261228212940-61104287f636/go.mod h1:PiV6xNEqOheyfJ0Q+7Of5bp5VuIe2FO69xT1upJWru4=
 github.com/MarkRosemaker/openapi-flatten v0.0.0-20261225200441-80d45cf99be5 h1:nTFwm1jJgxoXoV2wGnkFdnXI7SN6IRohuhqEk5iPG9k=

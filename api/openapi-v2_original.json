@@ -263,7 +263,7 @@
       },
       "post": {
         "summary": "Create API key",
-        "description": "Creates an API key.\nThe `key_name` is a user-specified name for the key.\nReturns an `id` and `key`; the `key` is a randomly generated, 64-bit token required to access the Neon API.\nStore the key securely — it is only returned once.\nAPI keys can also be managed in the Neon Console.\nSee [Manage API keys](https://neon.com/docs/manage/api-keys/).\n",
+        "description": "Creates an API key.\nThe `key_name` is a user-specified name for the key.\nReturns an `id` and `key`; the `key` is a randomly generated, 64-bit token required to access the Neon API.\nStore the key securely \u2014 it is only returned once.\nAPI keys can also be managed in the Neon Console.\nSee [Manage API keys](https://neon.com/docs/manage/api-keys/).\n",
         "tags": [
           "API Key"
         ],
@@ -2926,7 +2926,7 @@
       ],
       "post": {
         "summary": "Send test email using the saved email provider",
-        "description": "Sends a test email using the branch's already-saved custom SMTP configuration. Only the\n`recipient_email` is provided — the stored SMTP settings and password are used server-side,\nso the caller does not need to re-supply (or be able to read) the password. This avoids the\nGET response's masked password being sent back, which would fail SMTP authentication.\n\nRequires a configured custom SMTP provider on a Better Auth integration. A shared provider,\na missing configuration, or a non-Better-Auth integration is rejected.\n",
+        "description": "Sends a test email using the branch's already-saved custom SMTP configuration. Only the\n`recipient_email` is provided \u2014 the stored SMTP settings and password are used server-side,\nso the caller does not need to re-supply (or be able to read) the password. This avoids the\nGET response's masked password being sent back, which would fail SMTP authentication.\n\nRequires a configured custom SMTP provider on a Better Auth integration. A shared provider,\na missing configuration, or a non-Better-Auth integration is rejected.\n",
         "tags": [
           "Auth"
         ],
@@ -3087,7 +3087,7 @@
       },
       "patch": {
         "summary": "Update email provider configuration",
-        "description": "Updates the email provider configuration for the specified branch's Neon Auth integration.\nThe email provider handles transactional messages such as verification emails and password reset links.\n\nPartial `standard` updates — omitting fields to keep their stored values — are supported only for\nBetter Auth integrations, which merge omitted fields server-side. Legacy Stack Auth integrations do\nnot merge and require all six `standard` fields (`host`, `port`, `username`, `password`,\n`sender_email`, `sender_name`) on every update; a partial `standard` body is rejected with 400.\n",
+        "description": "Updates the email provider configuration for the specified branch's Neon Auth integration.\nThe email provider handles transactional messages such as verification emails and password reset links.\n\nPartial `standard` updates \u2014 omitting fields to keep their stored values \u2014 are supported only for\nBetter Auth integrations, which merge omitted fields server-side. Legacy Stack Auth integrations do\nnot merge and require all six `standard` fields (`host`, `port`, `username`, `password`,\n`sender_email`, `sender_name`) on every update; a partial `standard` body is rejected with 400.\n",
         "tags": [
           "Auth"
         ],
@@ -7746,7 +7746,7 @@
       },
       "post": {
         "summary": "Create organization API key",
-        "description": "Creates an API key for the specified organization.\nThe `key_name` is a user-specified name for the key.\nReturns an `id` and `key`; the `key` is a randomly generated, 64-bit token required to access the Neon API.\nStore the key securely — it is only returned once.\nAPI keys can also be managed in the Neon Console.\nSee [Manage API keys](https://neon.com/docs/manage/api-keys/).\n",
+        "description": "Creates an API key for the specified organization.\nThe `key_name` is a user-specified name for the key.\nReturns an `id` and `key`; the `key` is a randomly generated, 64-bit token required to access the Neon API.\nStore the key securely \u2014 it is only returned once.\nAPI keys can also be managed in the Neon Console.\nSee [Manage API keys](https://neon.com/docs/manage/api-keys/).\n",
         "tags": [
           "Organizations"
         ],
@@ -7919,7 +7919,7 @@
       },
       "delete": {
         "summary": "Remove organization spending notification threshold",
-        "description": "Removes the configured monthly spending limit for the specified organization.\nIdempotent — removing an already-unset limit still succeeds.\nAvailable to organization admins on non-free plans, including during rollout rollback.\nFree plans return `422`.\n",
+        "description": "Removes the configured monthly spending limit for the specified organization.\nIdempotent \u2014 removing an already-unset limit still succeeds.\nAvailable to organization admins on non-free plans, including during rollout rollback.\nFree plans return `422`.\n",
         "tags": [
           "Organizations"
         ],
@@ -9355,7 +9355,7 @@
             }
           },
           "404": {
-            "description": "Object storage is not enabled for this branch, or the project/branch was not\nfound. The body is always `BranchStorageNotEnabled` — see `reason` for\nthe exact cause.\n",
+            "description": "Object storage is not enabled for this branch, or the project/branch was not\nfound. The body is always `BranchStorageNotEnabled` \u2014 see `reason` for\nthe exact cause.\n",
             "content": {
               "application/json": {
                 "schema": {
@@ -9413,7 +9413,7 @@
             }
           },
           "404": {
-            "description": "AI Gateway is not available for this branch, or the project/branch\nwas not found. The body is always `BranchAiGatewayNotEnabled` — see\n`reason` for the exact cause.\n",
+            "description": "AI Gateway is not available for this branch, or the project/branch\nwas not found. The body is always `BranchAiGatewayNotEnabled` \u2014 see\n`reason` for the exact cause.\n",
             "content": {
               "application/json": {
                 "schema": {
@@ -9453,7 +9453,7 @@
       ],
       "post": {
         "summary": "Query branch logs",
-        "description": "Returns logs emitted by services running on the specified branch,\nordered by timestamp according to `sort_order`.\n\nAll supplied filters are combined with `AND`: a record is returned only\nwhen it matches every filter. `minimum_severity` and `severity_text` are\nindependent filters, so setting both requires a record to clear the\nseverity floor *and* match the exact severity text.\n\nSupply `logql` instead of the structured filters to run a raw LogQL\nexpression. Combining it with any structured filter is rejected rather\nthan silently ignored; `limit`, `sort_order`, and the time window still\napply, because those bound the query rather than form part of the\nexpression.\n\n`source=neon_auth` returns a 404 `telemetry_not_enabled` response when\nNeon Auth logs are not enabled for this project.\n\n`source=ai_gateway` returns a 404 `telemetry_not_enabled` response when\nAI Gateway logs are not enabled for this project.\n\nGive the window either as `since` — a duration ending at `end_time`, or\nat the current time when `end_time` is omitted — or as an explicit\n`start_time`. Supplying both is rejected.\n\nA response can exceed the requested `limit` to keep a timestamp group\nwhole, up to a maximum of 2,000 records. When `next_cursor` is present,\npass it back as `cursor` to fetch the next page, repeating the time range\nand every filter unchanged. A truncated response can have no\n`next_cursor` when a timestamp group exceeds 2,000 records or a read\nbudget. That cursor sequence then cannot resume the remaining group or\nlater records. A smaller page or time window cannot split records at\nthe same timestamp.\n\nIf no time range is supplied, the query covers the previous hour. The\nmaximum supported time range is seven days. `end_time` is exclusive.\n\nUse this operation when you want API v2's JSON `logs` records: it accepts\nstructured filters or a `logql` expression and provides `next_cursor`\nwhen page continuation is safe. For example, a structured request body\ncan be `{\"since\":\"15m\",\"service_name\":\"postgres\",\"limit\":100}`.\n\nIf your client expects Loki's `streams` envelope, use the Console\ntelemetry route\n`GET /telemetry/v1/projects/{project_id}/branches/{branch_id}/loki/api/v1/query_range`\nwith a supported LogQL `query`, for example\n`{service_name=\"postgres\"} |= \"ERROR\"`, and a time window such as\n`since=15m`. A row-capped result can include a `warnings` entry. This\nroute has no cursor field; the two surfaces have different request and\nresponse contracts.\n\n**Note**: This endpoint is currently in Private Beta.\n",
+        "description": "Returns logs emitted by services running on the specified branch,\nordered by timestamp according to `sort_order`.\n\nAll supplied filters are combined with `AND`: a record is returned only\nwhen it matches every filter. `minimum_severity` and `severity_text` are\nindependent filters, so setting both requires a record to clear the\nseverity floor *and* match the exact severity text.\n\nSupply `logql` instead of the structured filters to run a raw LogQL\nexpression. Combining it with any structured filter is rejected rather\nthan silently ignored; `limit`, `sort_order`, and the time window still\napply, because those bound the query rather than form part of the\nexpression.\n\n`source=neon_auth` returns a 404 `telemetry_not_enabled` response when\nNeon Auth logs are not enabled for this project.\n\n`source=ai_gateway` returns a 404 `telemetry_not_enabled` response when\nAI Gateway logs are not enabled for this project.\n\nGive the window either as `since` \u2014 a duration ending at `end_time`, or\nat the current time when `end_time` is omitted \u2014 or as an explicit\n`start_time`. Supplying both is rejected.\n\nA response can exceed the requested `limit` to keep a timestamp group\nwhole, up to a maximum of 2,000 records. When `next_cursor` is present,\npass it back as `cursor` to fetch the next page, repeating the time range\nand every filter unchanged. A truncated response can have no\n`next_cursor` when a timestamp group exceeds 2,000 records or a read\nbudget. That cursor sequence then cannot resume the remaining group or\nlater records. A smaller page or time window cannot split records at\nthe same timestamp.\n\nIf no time range is supplied, the query covers the previous hour. The\nmaximum supported time range is seven days. `end_time` is exclusive.\n\nUse this operation when you want API v2's JSON `logs` records: it accepts\nstructured filters or a `logql` expression and provides `next_cursor`\nwhen page continuation is safe. For example, a structured request body\ncan be `{\"since\":\"15m\",\"service_name\":\"postgres\",\"limit\":100}`.\n\nIf your client expects Loki's `streams` envelope, use the Console\ntelemetry route\n`GET /telemetry/v1/projects/{project_id}/branches/{branch_id}/loki/api/v1/query_range`\nwith a supported LogQL `query`, for example\n`{service_name=\"postgres\"} |= \"ERROR\"`, and a time window such as\n`since=15m`. A row-capped result can include a `warnings` entry. This\nroute has no cursor field; the two surfaces have different request and\nresponse contracts.\n\n**Note**: This endpoint is currently in Private Beta.\n",
         "tags": [
           "Logs"
         ],
@@ -9481,7 +9481,7 @@
             }
           },
           "400": {
-            "description": "The query could not be served as written. The body is always\n`ProjectBranchLogsInvalidQuery` — see `reason` for the exact cause.\n",
+            "description": "The query could not be served as written. The body is always\n`ProjectBranchLogsInvalidQuery` \u2014 see `reason` for the exact cause.\n",
             "content": {
               "application/json": {
                 "schema": {
@@ -9491,7 +9491,7 @@
             }
           },
           "404": {
-            "description": "Logs are not available for this branch, or the project/branch was\nnot found. The body is always `ProjectBranchLogsNotAvailable` — see\n`reason` for the exact cause.\n",
+            "description": "Logs are not available for this branch, or the project/branch was\nnot found. The body is always `ProjectBranchLogsNotAvailable` \u2014 see\n`reason` for the exact cause.\n",
             "content": {
               "application/json": {
                 "schema": {
@@ -9552,7 +9552,7 @@
             }
           },
           "404": {
-            "description": "Logs are not available for this branch, or the project/branch was\nnot found. The body is always `ProjectBranchLogsNotAvailable` — see\n`reason` for the exact cause.\n",
+            "description": "Logs are not available for this branch, or the project/branch was\nnot found. The body is always `ProjectBranchLogsNotAvailable` \u2014 see\n`reason` for the exact cause.\n",
             "content": {
               "application/json": {
                 "schema": {
@@ -9670,7 +9670,7 @@
             }
           },
           "400": {
-            "description": "The lookup could not be served as written. The body is always\n`ProjectBranchLogsInvalidQuery` — see `reason` for the exact cause.\n",
+            "description": "The lookup could not be served as written. The body is always\n`ProjectBranchLogsInvalidQuery` \u2014 see `reason` for the exact cause.\n",
             "content": {
               "application/json": {
                 "schema": {
@@ -9680,7 +9680,7 @@
             }
           },
           "404": {
-            "description": "Logs are not available for this branch, or the project/branch was\nnot found. The body is always `ProjectBranchLogsNotAvailable` — see\n`reason` for the exact cause.\n",
+            "description": "Logs are not available for this branch, or the project/branch was\nnot found. The body is always `ProjectBranchLogsNotAvailable` \u2014 see\n`reason` for the exact cause.\n",
             "content": {
               "application/json": {
                 "schema": {
@@ -10197,7 +10197,7 @@
       ],
       "post": {
         "summary": "Issue a scoped credential on the branch",
-        "description": "Issues a new scoped service credential anchored to the specified\nbranch. The response carries `api_token` and `s3_secret_access_key`\nexactly once — they are not stored server-side.\n\n**Note**: This endpoint is currently in Beta.\n",
+        "description": "Issues a new scoped service credential anchored to the specified\nbranch. The response carries `api_token` and `s3_secret_access_key`\nexactly once \u2014 they are not stored server-side.\n\n**Note**: This endpoint is currently in Beta.\n",
         "tags": [
           "Credentials"
         ],
@@ -10215,7 +10215,7 @@
         },
         "responses": {
           "201": {
-            "description": "Credential issued — secrets shown once.",
+            "description": "Credential issued \u2014 secrets shown once.",
             "content": {
               "application/json": {
                 "schema": {
@@ -10348,7 +10348,7 @@
       ],
       "post": {
         "summary": "Reveal a credential's secrets",
-        "description": "Returns the live `api_token` and `s3_secret_access_key` of an existing\ncredential, so a credential whose issuance response was lost can be\nrecovered without minting a new one.\n\nThis is a POST with an explicit `/reveal` verb so the secrets never ride\na GET, where they would land in access logs, browser history and proxy\ncaches. Revoked and expired credentials return 404, as does a\n`token_id` that does not belong to this project.\n\nA credential issued before secret retrieval was supported has no\nrecoverable secret and returns 409 — rotate it to obtain one.\n\nA credential whose AI Gateway policy is managed by Neon can't be\nrevealed and returns 403 with code `AIGW_CREDENTIAL_NEON_MANAGED`.\n\n**Note**: This endpoint is currently in Beta.\n",
+        "description": "Returns the live `api_token` and `s3_secret_access_key` of an existing\ncredential, so a credential whose issuance response was lost can be\nrecovered without minting a new one.\n\nThis is a POST with an explicit `/reveal` verb so the secrets never ride\na GET, where they would land in access logs, browser history and proxy\ncaches. Revoked and expired credentials return 404, as does a\n`token_id` that does not belong to this project.\n\nA credential issued before secret retrieval was supported has no\nrecoverable secret and returns 409 \u2014 rotate it to obtain one.\n\nA credential whose AI Gateway policy is managed by Neon can't be\nrevealed and returns 403 with code `AIGW_CREDENTIAL_NEON_MANAGED`.\n\n**Note**: This endpoint is currently in Beta.\n",
         "tags": [
           "Credentials"
         ],
@@ -10435,7 +10435,7 @@
       ],
       "post": {
         "summary": "Rotate a credential's secrets",
-        "description": "Replaces the secret material on an existing scoped credential in\nplace. `token_id` is preserved — it is the `AWS_ACCESS_KEY_ID` for\nS3-compatible clients, so the access key id your application already\nholds keeps working and only the secret changes. This is the analog of\nresetting a Postgres password, not of issuing a second credential.\n\nThe response carries the new `api_token` and `s3_secret_access_key`\nexactly once. Rotation is **not** idempotent: retrying after an\nambiguous timeout mints another secret and supersedes the previous\nreplacement, so a retry does not recover a lost response — it only\ninvalidates the secret you did not receive. If you lose the response,\nissue a replacement credential and revoke this one.\n\nThe old secret stops authenticating as soon as the rotation commits.\nWhere a region caches credentials on its data-plane verifiers, a\nreplica may briefly keep accepting the old secret — and rejecting the\nnew one — until its cache entry expires; where it does not, the\ncutover is immediate apart from requests already in flight. Either way\nthe changeover is not atomic across replicas, so retry an unexpected\nauthentication failure right after rotating rather than treating the\nnew secret as bad. `last_used_at` continues to report the logical\ncredential's prior usage and says nothing about whether the new secret\nhas been used yet.\n\nOnly a live, unexpired, unrevoked customer-managed (`user`) credential\non a live project and live branch is eligible. Anything else —\nincluding the platform-internal `function` and `system` credentials —\nis reported as not found, indistinguishable from an unknown\n`token_id`.\n\nA credential whose AI Gateway policy is managed by Neon can't be\nrotated and returns 403 with code `AIGW_CREDENTIAL_NEON_MANAGED`.\n\n**Note**: This endpoint is currently in Beta.\n",
+        "description": "Replaces the secret material on an existing scoped credential in\nplace. `token_id` is preserved \u2014 it is the `AWS_ACCESS_KEY_ID` for\nS3-compatible clients, so the access key id your application already\nholds keeps working and only the secret changes. This is the analog of\nresetting a Postgres password, not of issuing a second credential.\n\nThe response carries the new `api_token` and `s3_secret_access_key`\nexactly once. Rotation is **not** idempotent: retrying after an\nambiguous timeout mints another secret and supersedes the previous\nreplacement, so a retry does not recover a lost response \u2014 it only\ninvalidates the secret you did not receive. If you lose the response,\nissue a replacement credential and revoke this one.\n\nThe old secret stops authenticating as soon as the rotation commits.\nWhere a region caches credentials on its data-plane verifiers, a\nreplica may briefly keep accepting the old secret \u2014 and rejecting the\nnew one \u2014 until its cache entry expires; where it does not, the\ncutover is immediate apart from requests already in flight. Either way\nthe changeover is not atomic across replicas, so retry an unexpected\nauthentication failure right after rotating rather than treating the\nnew secret as bad. `last_used_at` continues to report the logical\ncredential's prior usage and says nothing about whether the new secret\nhas been used yet.\n\nOnly a live, unexpired, unrevoked customer-managed (`user`) credential\non a live project and live branch is eligible. Anything else \u2014\nincluding the platform-internal `function` and `system` credentials \u2014\nis reported as not found, indistinguishable from an unknown\n`token_id`.\n\nA credential whose AI Gateway policy is managed by Neon can't be\nrotated and returns 403 with code `AIGW_CREDENTIAL_NEON_MANAGED`.\n\n**Note**: This endpoint is currently in Beta.\n",
         "tags": [
           "Credentials"
         ],
@@ -10443,7 +10443,7 @@
         "operationId": "rotateCredential",
         "responses": {
           "200": {
-            "description": "Credential rotated — new secrets shown once.",
+            "description": "Credential rotated \u2014 new secrets shown once.",
             "content": {
               "application/json": {
                 "schema": {
@@ -10587,7 +10587,7 @@
       },
       "patch": {
         "summary": "Update a function",
-        "description": "Updates the function's mutable metadata — currently only the display\n`name`. A string sets the display name; `null` clears it, after which\nthe function's `name` falls back to its slug. Leading and trailing\nwhitespace is trimmed; a whitespace-only name is rejected. Acts only\non a function owned by the branch: a slug that is only inherited from\nan ancestor branch returns 404 — rename it on the branch that owns\nit. Like every other change on a branch, a rename is isolated per\nbranch: a branch forked before the rename keeps the name it had at\nfork time.\n\n**Note**: This endpoint is currently in Beta.\n",
+        "description": "Updates the function's mutable metadata \u2014 currently only the display\n`name`. A string sets the display name; `null` clears it, after which\nthe function's `name` falls back to its slug. Leading and trailing\nwhitespace is trimmed; a whitespace-only name is rejected. Acts only\non a function owned by the branch: a slug that is only inherited from\nan ancestor branch returns 404 \u2014 rename it on the branch that owns\nit. Like every other change on a branch, a rename is isolated per\nbranch: a branch forked before the rename keeps the name it had at\nfork time.\n\n**Note**: This endpoint is currently in Beta.\n",
         "tags": [
           "Functions"
         ],
@@ -13348,11 +13348,11 @@
             "description": "The `branch_id` of the parent branch\n"
           },
           "parent_lsn": {
-            "description": "The Log Sequence Number (LSN) on the parent branch from which this branch was created.\nWhen restoring a branch using the `POST /projects/{project_id}/branches/{branch_id}/restore` endpoint,\nthis value isn’t finalized until all operations related to the restore have completed successfully.\n",
+            "description": "The Log Sequence Number (LSN) on the parent branch from which this branch was created.\nWhen restoring a branch using the `POST /projects/{project_id}/branches/{branch_id}/restore` endpoint,\nthis value isn\u2019t finalized until all operations related to the restore have completed successfully.\n",
             "type": "string"
           },
           "parent_timestamp": {
-            "description": "The point in time on the parent branch from which this branch was created.\nWhen restoring a branch using the `POST /projects/{project_id}/branches/{branch_id}/restore` endpoint,\nthis value isn’t finalized until all operations related to the restore have completed successfully.\nAfter all the operations completed, this value might stay empty.\n",
+            "description": "The point in time on the parent branch from which this branch was created.\nWhen restoring a branch using the `POST /projects/{project_id}/branches/{branch_id}/restore` endpoint,\nthis value isn\u2019t finalized until all operations related to the restore have completed successfully.\nAfter all the operations completed, this value might stay empty.\n",
             "type": "string",
             "format": "date-time"
           },
@@ -13508,7 +13508,7 @@
         }
       },
       "BranchState": {
-        "description": "The branch’s state, indicating if it is initializing, ready for use, or archived.\n  * 'init' - the branch is being created but is not available for querying.\n  * 'resetting' - the branch is being reset to a specific point in time or LSN and is not yet available for querying.\n  * 'ready' - the branch is fully operational and ready for querying. Expect normal query response times.\n  * 'archived' - the branch is stored in cost-effective archival Postgres storage. Expect slow query response times.\n",
+        "description": "The branch\u2019s state, indicating if it is initializing, ready for use, or archived.\n  * 'init' - the branch is being created but is not available for querying.\n  * 'resetting' - the branch is being reset to a specific point in time or LSN and is not yet available for querying.\n  * 'ready' - the branch is fully operational and ready for querying. Expect normal query response times.\n  * 'archived' - the branch is stored in cost-effective archival Postgres storage. Expect slow query response times.\n",
         "type": "string"
       },
       "BranchRestoreStatus": {
@@ -15063,7 +15063,7 @@
         ],
         "properties": {
           "spending_limit_cents": {
-            "description": "Monthly spending limit in cents. Must be positive. To remove a\npreviously configured limit, send a DELETE request to the\nspending_limit endpoint — `0` and `null` are rejected here.\nNotifications fire at 80% and 100%. New limits default to suspension\nwhen service suspension is available for the organization. Amount-only\nupdates to existing limits preserve the current enforcement setting.\n",
+            "description": "Monthly spending limit in cents. Must be positive. To remove a\npreviously configured limit, send a DELETE request to the\nspending_limit endpoint \u2014 `0` and `null` are rejected here.\nNotifications fire at 80% and 100%. New limits default to suspension\nwhen service suspension is available for the organization. Amount-only\nupdates to existing limits preserve the current enforcement setting.\n",
             "type": "integer",
             "format": "int64",
             "minimum": 1
@@ -15515,7 +15515,7 @@
             "type": "boolean"
           },
           "sso_enforcement_grace_until": {
-            "description": "When this organization's SSO enforcement grace period ends, if enforcement was recently\nenabled. Present only while the grace window is still open — sessions established before\nenforcement keep working until then. Lets members see the deadline for signing in through\nthe organization's identity provider before enforcement applies to them.\nOmitted for browser sessions that already satisfy the organization's SSO requirements.\nAn absent value does not mean that SSO enforcement is disabled.\n",
+            "description": "When this organization's SSO enforcement grace period ends, if enforcement was recently\nenabled. Present only while the grace window is still open \u2014 sessions established before\nenforcement keep working until then. Lets members see the deadline for signing in through\nthe organization's identity provider before enforcement applies to them.\nOmitted for browser sessions that already satisfy the organization's SSO requirements.\nAn absent value does not mean that SSO enforcement is disabled.\n",
             "type": "string",
             "format": "date-time",
             "nullable": true
@@ -15904,7 +15904,7 @@
       },
       "ProjectQuota": {
         "type": "object",
-        "description": "Per-project consumption quotas. If a quota is exceeded, all active computes\nare automatically suspended and cannot be started via API calls or incoming connections.\n\nThe exception is `logical_size_bytes`, which is enforced per branch.\nIf a branch exceeds its `logical_size_bytes` quota, computes can still be started,\nbut write operations will fail—allowing data to be deleted to free up space.\nComputes on other branches are not affected.\n\nSetting `logical_size_bytes` overrides any lower value set by the `neon.max_cluster_size` Postgres setting.\n\nQuotas are enforced using per-project consumption metrics with the same names.\nThese metrics reset at the start of each billing period. `logical_size_bytes`\nis also an exception—it reflects the total data stored in a branch and does not reset.\n\nA zero or empty quota value means “unlimited.”\n",
+        "description": "Per-project consumption quotas. If a quota is exceeded, all active computes\nare automatically suspended and cannot be started via API calls or incoming connections.\n\nThe exception is `logical_size_bytes`, which is enforced per branch.\nIf a branch exceeds its `logical_size_bytes` quota, computes can still be started,\nbut write operations will fail\u2014allowing data to be deleted to free up space.\nComputes on other branches are not affected.\n\nSetting `logical_size_bytes` overrides any lower value set by the `neon.max_cluster_size` Postgres setting.\n\nQuotas are enforced using per-project consumption metrics with the same names.\nThese metrics reset at the start of each billing period. `logical_size_bytes`\nis also an exception\u2014it reflects the total data stored in a branch and does not reset.\n\nA zero or empty quota value means \u201cunlimited.\u201d\n",
         "properties": {
           "active_time_seconds": {
             "description": "The total amount of wall-clock time allowed to be spent by the project's compute endpoints.\n",
@@ -15931,7 +15931,7 @@
             "minimum": 0
           },
           "logical_size_bytes": {
-            "description": "Limit on the logical size of every project's branch.\n\nIf a branch exceeds its `logical_size_bytes` quota, computes can still be started,\nbut write operations will fail—allowing data to be deleted to free up space.\nComputes on other branches are not affected.\n\nSetting `logical_size_bytes` overrides any lower value set by the `neon.max_cluster_size` Postgres setting.\n",
+            "description": "Limit on the logical size of every project's branch.\n\nIf a branch exceeds its `logical_size_bytes` quota, computes can still be started,\nbut write operations will fail\u2014allowing data to be deleted to free up space.\nComputes on other branches are not affected.\n\nSetting `logical_size_bytes` overrides any lower value set by the `neon.max_cluster_size` Postgres setting.\n",
             "type": "integer",
             "format": "int64",
             "minimum": 0
@@ -17478,7 +17478,7 @@
           },
           "password": {
             "type": "string",
-            "description": "On GET, returned redacted (empty) for ordinary callers, while callers with project-credential read permission receive the stored password — do not assume this field is empty. Update (PATCH) responses always return it redacted (empty) regardless of permission. Provide a value on update to set or rotate the password."
+            "description": "On GET, returned redacted (empty) for ordinary callers, while callers with project-credential read permission receive the stored password \u2014 do not assume this field is empty. Update (PATCH) responses always return it redacted (empty) regardless of permission. Provide a value on update to set or rotate the password."
           },
           "sender_email": {
             "type": "string",
@@ -18653,7 +18653,7 @@
           },
           "message": {
             "type": "string",
-            "description": "The OpenTelemetry log body rendered as text. A body that is already a\nstring is returned verbatim. Any other OpenTelemetry `AnyValue` body\n— notably the structured key/value body that `storage` records always\ncarry — is rendered as compact JSON with its keys sorted\nalphabetically, for example\n`{\"bytes\":1024,\"operation\":\"GET\",\"object_key\":\"a/b.png\"}`.\n"
+            "description": "The OpenTelemetry log body rendered as text. A body that is already a\nstring is returned verbatim. Any other OpenTelemetry `AnyValue` body\n\u2014 notably the structured key/value body that `storage` records always\ncarry \u2014 is rendered as compact JSON with its keys sorted\nalphabetically, for example\n`{\"bytes\":1024,\"operation\":\"GET\",\"object_key\":\"a/b.png\"}`.\n"
           },
           "source": {
             "$ref": "#/components/schemas/ProjectBranchLogSource"
@@ -18771,7 +18771,7 @@
           "base_url": {
             "type": "string",
             "format": "uri",
-            "description": "The AI-gateway endpoint root for this branch — an OpenAI-compatible\nbase URL. No dialect path is included; clients append the route\n(e.g. `/ai-gateway/openai/v1/responses`) themselves.\n",
+            "description": "The AI-gateway endpoint root for this branch \u2014 an OpenAI-compatible\nbase URL. No dialect path is included; clients append the route\n(e.g. `/ai-gateway/openai/v1/responses`) themselves.\n",
             "example": "https://br-cool-moon-42-api.ai.c-2.local.neon.build"
           }
         }
@@ -18952,7 +18952,7 @@
       },
       "GrantedCredentialScope": {
         "type": "string",
-        "description": "A single capability a credential actually carries, as reported by\nresponses that describe an existing credential.\n\nThis set is a superset of `CredentialScope` (the requestable set)\nbecause a credential's scopes are not limited to what this API offers:\nthe platform accepts additional scopes for customer-managed (`user`)\ncredentials, so one may exist on your branch that was not issued\nthrough this endpoint. Responses must be able to report such a\ncredential rather than fail to describe it — a client that rejected\nthe value would, on rotate, discard the replacement secret after the\nrotation had already committed. Treat unknown values as opaque.\n",
+        "description": "A single capability a credential actually carries, as reported by\nresponses that describe an existing credential.\n\nThis set is a superset of `CredentialScope` (the requestable set)\nbecause a credential's scopes are not limited to what this API offers:\nthe platform accepts additional scopes for customer-managed (`user`)\ncredentials, so one may exist on your branch that was not issued\nthrough this endpoint. Responses must be able to report such a\ncredential rather than fail to describe it \u2014 a client that rejected\nthe value would, on rotate, discard the replacement secret after the\nrotation had already committed. Treat unknown values as opaque.\n",
         "enum": [
           "storage:read",
           "storage:write",
@@ -19059,7 +19059,7 @@
           "api_token",
           "s3_secret_access_key"
         ],
-        "description": "The live secrets of an existing credential, recovered on demand by the\nreveal endpoint. `api_token` and `s3_secret_access_key` are the same\nvalues handed back once at issuance.\n\nThe field set is deliberately narrower than `CreateCredentialResponse`:\nit carries only what reveal can actually recover. `token_id_short`,\n`scopes`, `principal_type`, `created_at` and `expires_at` are metadata,\nnot secrets — read them from the list endpoint instead.\n\nNo `branch_id` is returned. Reveal is scoped by `(project_id,\ntoken_id)`, so the branch in the request path authorizes the call but\nis not proven to be the branch the credential was issued on. Echoing it\nback would assert an anchor this endpoint never verified. For a\ncredential's true anchor branch, read `branch_id` from the list\nendpoint, which is branch-exact.\n",
+        "description": "The live secrets of an existing credential, recovered on demand by the\nreveal endpoint. `api_token` and `s3_secret_access_key` are the same\nvalues handed back once at issuance.\n\nThe field set is deliberately narrower than `CreateCredentialResponse`:\nit carries only what reveal can actually recover. `token_id_short`,\n`scopes`, `principal_type`, `created_at` and `expires_at` are metadata,\nnot secrets \u2014 read them from the list endpoint instead.\n\nNo `branch_id` is returned. Reveal is scoped by `(project_id,\ntoken_id)`, so the branch in the request path authorizes the call but\nis not proven to be the branch the credential was issued on. Echoing it\nback would assert an anchor this endpoint never verified. For a\ncredential's true anchor branch, read `branch_id` from the list\nendpoint, which is branch-exact.\n",
         "x-sensitive": [
           "api_token",
           "s3_secret_access_key"
@@ -19095,7 +19095,7 @@
           "api_token",
           "s3_secret_access_key"
         ],
-        "description": "The replacement secret material for an existing credential, returned\nexactly once. `token_id`, `scopes`, `branch_id` and `created_at` are\nunchanged by the rotation — only `api_token` and\n`s3_secret_access_key` are new.\n",
+        "description": "The replacement secret material for an existing credential, returned\nexactly once. `token_id`, `scopes`, `branch_id` and `created_at` are\nunchanged by the rotation \u2014 only `api_token` and\n`s3_secret_access_key` are new.\n",
         "properties": {
           "token_id": {
             "type": "string",
@@ -19315,7 +19315,7 @@
             "items": {
               "type": "string"
             },
-            "description": "The NAMES of the deployment's secret variables, sorted. Omitted\nwhen there are none. Secret values are encrypted at rest and are\nnever returned — they are write-only. To change a value, deploy\nthe variable with the new value in `environment`; to remove it,\ndeploy it with an empty value in `environment`. A secret can never\nbecome config.\n"
+            "description": "The NAMES of the deployment's secret variables, sorted. Omitted\nwhen there are none. Secret values are encrypted at rest and are\nnever returned \u2014 they are write-only. To change a value, deploy\nthe variable with the new value in `environment`; to remove it,\ndeploy it with an empty value in `environment`. A secret can never\nbecome config.\n"
           },
           "config": {
             "type": "object",
@@ -19785,7 +19785,7 @@
           },
           "entity_type": {
             "type": "string",
-            "description": "The kind of branch entity the domain targets. Possible values:\n`function` (v1 supports only `function`). Not an `enum`: new values may\nship in later spec versions — treat any undocumented value as unknown.\n"
+            "description": "The kind of branch entity the domain targets. Possible values:\n`function` (v1 supports only `function`). Not an `enum`: new values may\nship in later spec versions \u2014 treat any undocumented value as unknown.\n"
           },
           "entity_id": {
             "type": "string",
@@ -19797,7 +19797,7 @@
           },
           "status": {
             "type": "string",
-            "description": "The domain's current validity, computed by a background check:\n`pending` (still converging — point your CNAME at `cname_target` and\nwait), `active` (live: DNS resolves to the edge, the CA is authorized,\nand routing is published), or `error` (a fixable problem — see\n`status_reason`). Not an `enum`: treat any undocumented value as\nunknown. May be absent briefly right after registration.\n"
+            "description": "The domain's current validity, computed by a background check:\n`pending` (still converging \u2014 point your CNAME at `cname_target` and\nwait), `active` (live: DNS resolves to the edge, the CA is authorized,\nand routing is published), or `error` (a fixable problem \u2014 see\n`status_reason`). Not an `enum`: treat any undocumented value as\nunknown. May be absent briefly right after registration.\n"
           },
           "dns_status": {
             "type": "string",
