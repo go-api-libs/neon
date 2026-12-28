@@ -21,7 +21,7 @@ require (
 	github.com/MarkRosemaker/openapi-compare v0.0.0-20261225200441-a7287e386b50 // indirect
 	github.com/MarkRosemaker/openapi-compress v0.0.0-20261226141713-f5b1aff037f0 // indirect
 	github.com/MarkRosemaker/openapi-edit v0.0.0-20261225200441-81ddb15c97b3 // indirect
-	github.com/MarkRosemaker/openapi-enrich v0.0.0-20261228210305-5ad706950ca2 // indirect
+	github.com/MarkRosemaker/openapi-enrich v0.0.0-20261228212940-61104287f636 // indirect
 	github.com/MarkRosemaker/openapi-flatten v0.0.0-20261225200441-80d45cf99be5 // indirect
 	github.com/MarkRosemaker/openapi-merge v0.0.0-20261226141614-fec0f8504de2 // indirect
 	github.com/MarkRosemaker/ordmap v0.0.0-20261225195847-e4f9f0e8393b // indirect

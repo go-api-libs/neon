@@ -228,8 +228,3 @@ func main() {
 
 The other operations of the API, such as endpoints, snapshots, Neon Auth and organizations, follow the same pattern:
 see the [Go reference](https://pkg.go.dev/github.com/go-api-libs/neon/pkg/neon).
-
-## Additional Information
-
-- [**Roadmap**](docs/roadmap.md): what is planned and not yet done.
-- [**OpenAPI Specification**](./api/openapi.json): The OpenAPI 3.1.0 specification.
