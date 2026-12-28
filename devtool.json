@@ -1,0 +1,26 @@
+{
+	"description": "Go library for the Neon API. Manage Neon's serverless Postgres: projects, branches, databases, roles, compute endpoints and operations.",
+	"topics": [
+		"api",
+		"api-client",
+		"api-library",
+		"go",
+		"golang",
+		"integration",
+		"neon",
+		"neon-api",
+		"openapi",
+		"openapi3"
+	],
+	"devtoolVersion": "v0.0.0-20261227120901-50d04d7d01e2",
+	"kind": "apilib",
+	"private": true,
+	"tools": {
+		"golangci-lint": "v2.16.0",
+		"govulncheck": "v1.11.0",
+		"pkgsite": "v0.8.0"
+	},
+	"apilib": {
+		"ownGenerate": true
+	}
+}
