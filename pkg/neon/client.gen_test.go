@@ -25566,7 +25566,7 @@ func TestClient_Params(t *testing.T) {
 		}
 
 		_, _ = c.SetProjectMemberRole(t.Context(), "", uuid.Nil(), &SetProjectMemberRoleParams{
-			ConfirmSelfDemotion: true,
+			ConfirmSelfDemotion: new(true),
 		}, SetProjectMemberRoleRequest{Role: ProjectRoleViewer})
 
 		if got == nil {
@@ -25594,7 +25594,7 @@ func TestClient_Params(t *testing.T) {
 		}
 
 		_, _ = c.RemoveProjectMemberRole(t.Context(), "", uuid.Nil(), &RemoveProjectMemberRoleParams{
-			ConfirmSelfLockout: true,
+			ConfirmSelfLockout: new(true),
 		})
 
 		if got == nil {
@@ -25626,7 +25626,7 @@ func TestClient_Params(t *testing.T) {
 			EndpointID:   "endpoint_id",
 			DatabaseName: "database_name",
 			RoleName:     "role_name",
-			Pooled:       true,
+			Pooled:       new(true),
 		})
 
 		if got == nil {
@@ -25851,7 +25851,7 @@ func TestClient_Params(t *testing.T) {
 			ProjectIDs:       []string{""},
 			Granularity:      ConsumptionHistoryGranularityMonthly,
 			OrgID:            "org_id",
-			IncludeV1Metrics: true,
+			IncludeV1Metrics: new(true),
 			Metrics:          ConsumptionHistoryQueryMetrics{""},
 		})
 
@@ -26712,7 +26712,7 @@ func TestClient_Interactions(t *testing.T) {
 		BranchID:     "br-bold-cake-bfuqi3tm",
 		DatabaseName: "reports",
 		RoleName:     "owner",
-		Pooled:       true,
+		Pooled:       new(true),
 	}); err != nil {
 		t.Fatalf("GetConnectionURI: %v", err)
 	} else {

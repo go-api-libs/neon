@@ -161,14 +161,14 @@ func TestFake_Unimplemented(t *testing.T) {
 	})
 
 	t.Run("SetProjectMemberRole", func(t *testing.T) {
-		_, err := c.SetProjectMemberRole(t.Context(), "sample", uuid.MustParse("6344e926-01ed-4659-81e8-ea3174a9c351"), &SetProjectMemberRoleParams{ConfirmSelfDemotion: true}, SetProjectMemberRoleRequest{Role: ProjectRoleViewer})
+		_, err := c.SetProjectMemberRole(t.Context(), "sample", uuid.MustParse("6344e926-01ed-4659-81e8-ea3174a9c351"), &SetProjectMemberRoleParams{ConfirmSelfDemotion: new(true)}, SetProjectMemberRoleRequest{Role: ProjectRoleViewer})
 		if e, ok := errors.AsType[*api.Error](err); !ok || e.StatusCode() != http.StatusNotImplemented {
 			t.Fatalf("got %v, want 501 Not Implemented", err)
 		}
 	})
 
 	t.Run("RemoveProjectMemberRole", func(t *testing.T) {
-		_, err := c.RemoveProjectMemberRole(t.Context(), "sample", uuid.MustParse("6344e926-01ed-4659-81e8-ea3174a9c351"), &RemoveProjectMemberRoleParams{ConfirmSelfLockout: true})
+		_, err := c.RemoveProjectMemberRole(t.Context(), "sample", uuid.MustParse("6344e926-01ed-4659-81e8-ea3174a9c351"), &RemoveProjectMemberRoleParams{ConfirmSelfLockout: new(true)})
 		if e, ok := errors.AsType[*api.Error](err); !ok || e.StatusCode() != http.StatusNotImplemented {
 			t.Fatalf("got %v, want 501 Not Implemented", err)
 		}
@@ -497,7 +497,7 @@ func TestFake_Unimplemented(t *testing.T) {
 	})
 
 	t.Run("GetConnectionURI", func(t *testing.T) {
-		_, err := c.GetConnectionURI(t.Context(), "sample", GetConnectionURIParams{BranchID: "sample", EndpointID: "sample", DatabaseName: "sample", RoleName: "sample", Pooled: true})
+		_, err := c.GetConnectionURI(t.Context(), "sample", GetConnectionURIParams{BranchID: "sample", EndpointID: "sample", DatabaseName: "sample", RoleName: "sample", Pooled: new(true)})
 		if e, ok := errors.AsType[*api.Error](err); !ok || e.StatusCode() != http.StatusNotImplemented {
 			t.Fatalf("got %v, want 501 Not Implemented", err)
 		}
@@ -952,7 +952,7 @@ func TestFake_Unimplemented(t *testing.T) {
 	})
 
 	t.Run("GetConsumptionHistoryPerProject", func(t *testing.T) {
-		_, err := c.GetConsumptionHistoryPerProject(t.Context(), GetConsumptionHistoryPerProjectParams{Cursor: "sample", Limit: 1, ProjectIDs: []string{"sample"}, From: time.Date(2026, 1, 2, 3, 4, 5, 0, time.UTC), To: time.Date(2026, 1, 2, 3, 4, 5, 0, time.UTC), Granularity: ConsumptionHistoryGranularityHourly, OrgID: "sample", IncludeV1Metrics: true, Metrics: ConsumptionHistoryQueryMetrics{"sample"}})
+		_, err := c.GetConsumptionHistoryPerProject(t.Context(), GetConsumptionHistoryPerProjectParams{Cursor: "sample", Limit: 1, ProjectIDs: []string{"sample"}, From: time.Date(2026, 1, 2, 3, 4, 5, 0, time.UTC), To: time.Date(2026, 1, 2, 3, 4, 5, 0, time.UTC), Granularity: ConsumptionHistoryGranularityHourly, OrgID: "sample", IncludeV1Metrics: new(true), Metrics: ConsumptionHistoryQueryMetrics{"sample"}})
 		if e, ok := errors.AsType[*api.Error](err); !ok || e.StatusCode() != http.StatusNotImplemented {
 			t.Fatalf("got %v, want 501 Not Implemented", err)
 		}
@@ -2334,13 +2334,13 @@ func TestFake_Answered(t *testing.T) {
 	})
 
 	t.Run("SetProjectMemberRole", func(t *testing.T) {
-		if _, err := c.SetProjectMemberRole(t.Context(), "sample", uuid.MustParse("6344e926-01ed-4659-81e8-ea3174a9c351"), &SetProjectMemberRoleParams{ConfirmSelfDemotion: true}, SetProjectMemberRoleRequest{Role: ProjectRoleViewer}); err != nil {
+		if _, err := c.SetProjectMemberRole(t.Context(), "sample", uuid.MustParse("6344e926-01ed-4659-81e8-ea3174a9c351"), &SetProjectMemberRoleParams{ConfirmSelfDemotion: new(true)}, SetProjectMemberRoleRequest{Role: ProjectRoleViewer}); err != nil {
 			t.Fatal(err)
 		}
 	})
 
 	t.Run("RemoveProjectMemberRole", func(t *testing.T) {
-		if _, err := c.RemoveProjectMemberRole(t.Context(), "sample", uuid.MustParse("6344e926-01ed-4659-81e8-ea3174a9c351"), &RemoveProjectMemberRoleParams{ConfirmSelfLockout: true}); err != nil {
+		if _, err := c.RemoveProjectMemberRole(t.Context(), "sample", uuid.MustParse("6344e926-01ed-4659-81e8-ea3174a9c351"), &RemoveProjectMemberRoleParams{ConfirmSelfLockout: new(true)}); err != nil {
 			t.Fatal(err)
 		}
 	})
@@ -2622,7 +2622,7 @@ func TestFake_Answered(t *testing.T) {
 	})
 
 	t.Run("GetConnectionURI", func(t *testing.T) {
-		if _, err := c.GetConnectionURI(t.Context(), "sample", GetConnectionURIParams{BranchID: "sample", EndpointID: "sample", DatabaseName: "sample", RoleName: "sample", Pooled: true}); err != nil {
+		if _, err := c.GetConnectionURI(t.Context(), "sample", GetConnectionURIParams{BranchID: "sample", EndpointID: "sample", DatabaseName: "sample", RoleName: "sample", Pooled: new(true)}); err != nil {
 			t.Fatal(err)
 		}
 	})
@@ -3012,7 +3012,7 @@ func TestFake_Answered(t *testing.T) {
 	})
 
 	t.Run("GetConsumptionHistoryPerProject", func(t *testing.T) {
-		if _, err := c.GetConsumptionHistoryPerProject(t.Context(), GetConsumptionHistoryPerProjectParams{Cursor: "sample", Limit: 1, ProjectIDs: []string{"sample"}, From: time.Date(2026, 1, 2, 3, 4, 5, 0, time.UTC), To: time.Date(2026, 1, 2, 3, 4, 5, 0, time.UTC), Granularity: ConsumptionHistoryGranularityHourly, OrgID: "sample", IncludeV1Metrics: true, Metrics: ConsumptionHistoryQueryMetrics{"sample"}}); err != nil {
+		if _, err := c.GetConsumptionHistoryPerProject(t.Context(), GetConsumptionHistoryPerProjectParams{Cursor: "sample", Limit: 1, ProjectIDs: []string{"sample"}, From: time.Date(2026, 1, 2, 3, 4, 5, 0, time.UTC), To: time.Date(2026, 1, 2, 3, 4, 5, 0, time.UTC), Granularity: ConsumptionHistoryGranularityHourly, OrgID: "sample", IncludeV1Metrics: new(true), Metrics: ConsumptionHistoryQueryMetrics{"sample"}}); err != nil {
 			t.Fatal(err)
 		}
 	})
