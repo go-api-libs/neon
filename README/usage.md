@@ -175,7 +175,7 @@ func main() {
 	}
 
 	uri, err := c.GetConnectionURI(ctx, projectID, neon.GetConnectionURIParams{
-		BranchID: branchID, DatabaseName: "reports", RoleName: "reader", Pooled: true,
+		BranchID: branchID, DatabaseName: "reports", RoleName: "reader", Pooled: new(true),
 	})
 	if err != nil {
 		panic(err)
