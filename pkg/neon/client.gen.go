@@ -15878,7 +15878,6 @@ func (c *Client) GetProjectBranchBucketObject(ctx context.Context, projectID str
 	u := c.baseURL.JoinPath("projects", escapePathSegment(projectID), "branches", escapePathSegment(branchID), "buckets", escapePathSegment(bucketName), "objects", escapePathSegment(objectKey), "download")
 	req := (&http.Request{
 		Header: http.Header{
-			"Accept":        []string{"application/octet-stream"},
 			"Authorization": []string{c.bearer},
 			"User-Agent":    []string{c.userAgent},
 		},
